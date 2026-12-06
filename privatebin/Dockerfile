@@ -1,11 +1,12 @@
 ARG BUILD_FROM=ghcr.io/privatebin/nginx-fpm-alpine:2.1.1-alpine3.24-php8.5.13@sha256:2e2674fa2f8b18a263fe5577841a6959c5954cd09b9a5476d80a422c277f5a1a
 FROM ${BUILD_FROM}
 
-ARG BUILD_VERSION=1.0.0
+ARG BUILD_VERSION=2.1.1-dev1
 ARG BUILD_ARCH=amd64
 
-# The wrapper creates the persistent data directory, then drops to the same
-# unprivileged account used by the upstream PrivateBin image.
+# The launcher briefly needs root to prepare Home Assistant's persistent /data mount,
+# then starts Nginx and PHP-FPM as the upstream image's unprivileged nobody user.
+# hadolint ignore=DL3002
 USER 0:0
 COPY configure.php /opt/privatebin/configure.php
 COPY run.sh /run.sh

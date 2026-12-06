@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1-dev1
+
+- Align the app release version with the PrivateBin 2.1.1 runtime.
+- Synchronize the shared CI workflow and document the intentional root setup launcher.
+
 ## 1.0.0
 
 - Add PrivateBin 2.1.1 as a Home Assistant app with Ingress and optional direct access.
