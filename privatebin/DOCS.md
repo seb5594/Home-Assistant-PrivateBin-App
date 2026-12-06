@@ -43,7 +43,7 @@ The app maps Home Assistant's per-app configuration folder to `/config` inside t
 - Paste files and server state: `/config/data`
 - Home Assistant app options: `/data/options.json` (managed by the Supervisor)
 
-Home Assistant includes the app-config mapping in its app backups. Keep regular backups if you use long-lived pastes. On the first start after this storage change, files from the old `/data/privatebin` directory are copied to `/config/data`; the old copy is not deleted. If both directories contain data, startup stops rather than overwriting either set. Review the log and resolve the two copies before restarting.
+Home Assistant includes the app-config mapping in its app backups. Keep regular backups if you use long-lived pastes. On the first start after this storage change, files from the old `/data/privatebin` directory are copied to `/config/data`; the old copy is not deleted. A marker in `/config` records that the copy completed, so new pastes do not cause problems on later restarts. If both directories contain different data before migration completes, startup stops rather than overwriting either set. Review the log and resolve the two copies before restarting.
 
 PrivateBin purges expired pastes while new pastes are created. A paste configured to never expire is not removed automatically. Deleting the app-config data removes its stored pastes.
 

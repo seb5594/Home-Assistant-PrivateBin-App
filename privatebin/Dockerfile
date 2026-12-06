@@ -4,7 +4,7 @@ ARG BUILD_FROM_LEGACY=ghcr.io/privatebin/nginx-fpm-alpine:2.1.1-alpine3.24-php8.
 ARG LIGHTTPD_VERSION=1.4.85-r0
 FROM ${BUILD_FROM}
 
-ARG BUILD_VERSION=2.1.1
+ARG BUILD_VERSION=2.1.1-2
 ARG BUILD_ARCH=amd64
 ARG LIGHTTPD_VERSION
 
@@ -12,6 +12,7 @@ ARG LIGHTTPD_VERSION
 # hadolint ignore=DL3002
 USER 0:0
 COPY configure.php /opt/privatebin/configure.php
+COPY migrate-data.sh /opt/privatebin/migrate-data.sh
 COPY run.sh /run.sh
 # Upstream denies all framing; Home Assistant Ingress is same-origin.
 RUN apk add --no-cache lighttpd=${LIGHTTPD_VERSION} \
@@ -32,7 +33,7 @@ RUN apk add --no-cache lighttpd=${LIGHTTPD_VERSION} \
     && sed -i "s/header('X-Frame-Options: deny');/header('X-Frame-Options: SAMEORIGIN');/" /srv/lib/Controller.php \
     && grep -Fq "header('X-Frame-Options: SAMEORIGIN');" /srv/lib/Controller.php \
     && rm -rf /etc/s6/services/nginx \
-    && chmod 755 /run.sh /opt/privatebin/configure.php
+    && chmod 755 /run.sh /opt/privatebin/configure.php /opt/privatebin/migrate-data.sh
 COPY lighttpd.conf /etc/lighttpd/lighttpd.conf
 COPY lighttpd.run /etc/s6/services/lighttpd/run
 RUN chmod 755 /etc/s6/services/lighttpd/run

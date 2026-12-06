@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1-2
+
+- Make the legacy data migration safe on later restarts while retaining the original `/data` copy.
+- Recognize matching copies if the first migration completed before its marker could be written.
+
 ## 2.1.1
 
 - Default new pastes to burn after the first successful view, with English and German app settings.

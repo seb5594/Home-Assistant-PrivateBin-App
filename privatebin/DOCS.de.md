@@ -43,7 +43,7 @@ Die App bindet den Home-Assistant-Konfigurationsordner der App im Container unte
 - Paste-Dateien und Serverstatus: `/config/data`
 - Home-Assistant-App-Optionen: `/data/options.json` (wird vom Supervisor verwaltet)
 
-Home Assistant nimmt die App-Konfiguration in App-Backups auf. Lege regelmäßig Backups an, wenn du Pastes mit langer Laufzeit nutzt. Beim ersten Start nach dieser Speicheränderung werden Dateien aus dem alten Ordner `/data/privatebin` nach `/config/data` kopiert; die alte Kopie wird nicht gelöscht. Enthalten beide Ordner Daten, stoppt die App, statt eine Datenmenge zu überschreiben. Lies dann das App-Protokoll und löse den Konflikt vor dem Neustart.
+Home Assistant nimmt die App-Konfiguration in App-Backups auf. Lege regelmäßig Backups an, wenn du Pastes mit langer Laufzeit nutzt. Beim ersten Start nach dieser Speicheränderung werden Dateien aus dem alten Ordner `/data/privatebin` nach `/config/data` kopiert; die alte Kopie wird nicht gelöscht. Ein Marker in `/config` hält fest, dass die Kopie abgeschlossen ist. Neue Pastes verursachen daher bei späteren Neustarts keinen Konflikt mit der alten Momentaufnahme. Enthalten beide Ordner vor Abschluss der Migration unterschiedliche Daten, stoppt die App, statt eine Datenmenge zu überschreiben. Lies dann das App-Protokoll und löse den Konflikt vor dem Neustart.
 
 PrivateBin bereinigt abgelaufene Pastes, wenn neue Pastes erstellt werden. Ein Paste mit der Ablaufzeit „nie“ wird nicht automatisch entfernt. Wenn du die App-Konfigurationsdaten löschst, werden auch die gespeicherten Pastes gelöscht.
 

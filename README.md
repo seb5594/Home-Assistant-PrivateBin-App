@@ -119,7 +119,7 @@ PrivateBin's interface includes the languages shipped by the upstream project. T
 
 Home Assistant mounts the app's own configuration folder at `/config` inside the container. Depending on your Home Assistant version, the host may show it as `/addon_configs/privatebin` or `/app_configs/privatebin`. The Supervisor handles the difference; the app always uses `/config`.
 
-The generated PrivateBin configuration is stored as `/config/conf.php`; encrypted paste files and server state are stored in `/config/data`. Home Assistant includes the app-config folder in app backups. Existing paste files from the older `/data/privatebin` location are copied to the new folder on first start, and the original copy is kept. If both locations already contain different data, the app stops and explains the conflict rather than overwriting either copy.
+The generated PrivateBin configuration is stored as `/config/conf.php`; encrypted paste files and server state are stored in `/config/data`. Home Assistant includes the app-config folder in app backups. Existing paste files from the older `/data/privatebin` location are copied to the new folder on first start, and the original copy is kept. A migration marker makes later restarts use the new data without trying to copy the older snapshot again. If both locations contain different data before migration is complete, the app stops rather than overwriting either copy.
 
 Keep regular backups if you use long-lived pastes. Expired pastes are cleaned up as new pastes are created; a paste set to **never** does not expire automatically. Removing the app-config data removes its stored pastes.
 

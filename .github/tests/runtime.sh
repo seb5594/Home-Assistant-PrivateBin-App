@@ -40,6 +40,10 @@ mkdir -p /data
 cp "$fixture/options.json" /data/options.json
 mkdir -p /config /data/privatebin
 printf 'keep this old paste\n' >/data/privatebin/legacy-paste.json
+APP_CONFIG_DIR=/config LEGACY_DATA_DIR=/data/privatebin /opt/privatebin/migrate-data.sh >"$fixture/migration.log" 2>&1
+grep -Fq 'Migrated existing PrivateBin data' "$fixture/migration.log"
+test -f /config/.privatebin-legacy-data-migrated
+printf 'added after migration\n' >/config/data/new-paste.json
 /run.sh >"$fixture/server.log" 2>&1 &
 server_pid=$!
 trap 'kill "$server_pid" 2>/dev/null || true; rm -rf -- "$fixture"' EXIT
@@ -54,9 +58,9 @@ until wget -Y off -qO /dev/null http://127.0.0.1:8080/ >/dev/null 2>&1; do
 done
 grep -Fq 'ready to handle connections' "$fixture/server.log"
 grep -Fq 'lighttpd/' "$fixture/server.log"
-grep -Fq 'Migrated existing PrivateBin data' "$fixture/server.log"
 grep -Fq 'burnafterreadingselected = true' /config/conf.php
 test "$(cat /config/data/legacy-paste.json)" = 'keep this old paste'
+test "$(cat /config/data/new-paste.json)" = 'added after migration'
 test "$(cat /data/privatebin/legacy-paste.json)" = 'keep this old paste'
 # shellcheck disable=SC2016
 php -r '$headers = get_headers("http://127.0.0.1:8080/", false); $frame = array_values(array_filter($headers, static fn($header) => stripos($header, "X-Frame-Options:") === 0)); $csp = array_values(array_filter($headers, static fn($header) => stripos($header, "Content-Security-Policy:") === 0)); if ($frame !== ["X-Frame-Options: SAMEORIGIN"] || count($csp) !== 1 || stripos($csp[0], "frame-ancestors " . chr(39) . "self" . chr(39)) === false) { fwrite(STDERR, "Ingress frame policies do not allow same-origin embedding\n"); exit(1); }'
