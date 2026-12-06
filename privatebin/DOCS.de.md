@@ -10,7 +10,7 @@ PrivateBin ist ein Paste-Dienst zum Teilen von Text und Code. Der Browser versch
 2. Öffne **PrivateBin** über die Home-Assistant-Seitenleiste oder die App-Seite.
 3. Füge Text ein, wähle eine Ablaufzeit und teile den erzeugten Link.
 
-Die App ist mit den Standardwerten sofort einsatzbereit. Home-Assistant-Ingress schützt den Seitenleisten-Zugriff mit deinem Home-Assistant-Konto. PrivateBin selbst hat keine Benutzerkonten.
+Die App ist mit den Standardwerten sofort einsatzbereit. Home-Assistant-Ingress schützt den Seitenleisten-Zugriff mit deinem Home-Assistant-Konto und funktioniert auch bei geschlossenem optionalen Port. PrivateBin selbst hat keine Benutzerkonten.
 
 ## Sprachen
 

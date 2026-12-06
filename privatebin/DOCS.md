@@ -10,7 +10,7 @@ PrivateBin is a paste service for sharing text and code. Its browser client encr
 2. Open **PrivateBin** from the Home Assistant sidebar or the app page.
 3. Paste your text, choose an expiry time, and share the generated link.
 
-The app is ready to use with the defaults. Home Assistant Ingress protects the sidebar page with your Home Assistant login. PrivateBin itself has no user accounts.
+The app is ready to use with the defaults. Home Assistant Ingress protects the sidebar page with your Home Assistant login and works while the optional direct port remains closed. PrivateBin itself has no user accounts.
 
 ## Languages
 

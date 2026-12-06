@@ -29,6 +29,7 @@ php /opt/privatebin/configure.php "$fixture/options.json" "$fixture/conf.php"
 grep -Fq 'name = "CI PrivateBin"' "$fixture/conf.php"
 grep -Fq 'languageselection = true' "$fixture/conf.php"
 grep -Fq 'languagedefault = "de"' "$fixture/conf.php"
+grep -Fq "frame-ancestors 'self';" "$fixture/conf.php"
 grep -Fq 'sizelimit = 8388608' "$fixture/conf.php"
 grep -Fq 'discussion = false' "$fixture/conf.php"
 grep -Fq 'fileupload = true' "$fixture/conf.php"
@@ -49,4 +50,5 @@ until wget -Y off -qO /dev/null http://127.0.0.1:8080/ >/dev/null 2>&1; do
 done
 grep -Fq 'ready to handle connections' "$fixture/server.log"
 grep -Fq 'lighttpd/' "$fixture/server.log"
-echo 'PASS: PrivateBin starts and serves requests with Lighttpd and PHP-FPM logging enabled'
+php -r '$headers = get_headers("http://127.0.0.1:8080/", false); $frame = array_values(array_filter($headers, static fn($header) => stripos($header, "X-Frame-Options:") === 0)); $csp = array_values(array_filter($headers, static fn($header) => stripos($header, "Content-Security-Policy:") === 0)); if ($frame !== ["X-Frame-Options: SAMEORIGIN"] || count($csp) !== 1 || stripos($csp[0], "frame-ancestors " . chr(39) . "self" . chr(39)) === false) { fwrite(STDERR, "Ingress frame policies do not allow same-origin embedding\n"); exit(1); }'
+echo 'PASS: PrivateBin starts, serves requests, and allows same-origin Home Assistant Ingress framing'

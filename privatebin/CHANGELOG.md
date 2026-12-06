@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1-dev4
+
+- Allow same-origin framing in both Content-Security-Policy and X-Frame-Options so Home Assistant Ingress works without exposing the direct port.
+- Check the generated frame policies and actual HTTP response headers in the runtime smoke test.
+
 ## 2.1.1-dev3
 
 - Serve PrivateBin through Lighttpd instead of Nginx while keeping PHP-FPM workers unprivileged.
