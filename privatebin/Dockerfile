@@ -1,16 +1,27 @@
 ARG BUILD_FROM=ghcr.io/privatebin/nginx-fpm-alpine:2.1.1-alpine3.24-php8.5.13@sha256:2e2674fa2f8b18a263fe5577841a6959c5954cd09b9a5476d80a422c277f5a1a
 FROM ${BUILD_FROM}
 
-ARG BUILD_VERSION=2.1.1-dev1
+ARG BUILD_VERSION=2.1.1-dev2
 ARG BUILD_ARCH=amd64
 
-# The launcher briefly needs root to prepare Home Assistant's persistent /data mount,
-# then starts Nginx and PHP-FPM as the upstream image's unprivileged nobody user.
+# The root supervisor prepares /data and opens stderr; service workers drop privileges.
 # hadolint ignore=DL3002
 USER 0:0
 COPY configure.php /opt/privatebin/configure.php
 COPY run.sh /run.sh
-RUN chmod 755 /run.sh /opt/privatebin/configure.php
+RUN sed -i '/^\[www\]/a user = nobody' /etc/php/php-fpm.d/zz-docker.conf \
+    && sed -i '/^\[www\]/a group = www-data' /etc/php/php-fpm.d/zz-docker.conf \
+    && sed -i '/^\[www\]/a listen.owner = nobody' /etc/php/php-fpm.d/zz-docker.conf \
+    && sed -i '/^\[www\]/a listen.group = www-data' /etc/php/php-fpm.d/zz-docker.conf \
+    && sed -i '/^\[www\]/a listen.mode = 0660' /etc/php/php-fpm.d/zz-docker.conf \
+    && sed -i '1i user nobody www-data;' /etc/nginx/nginx.conf \
+    && grep -Fq 'user = nobody' /etc/php/php-fpm.d/zz-docker.conf \
+    && grep -Fq 'group = www-data' /etc/php/php-fpm.d/zz-docker.conf \
+    && grep -Fq 'listen.owner = nobody' /etc/php/php-fpm.d/zz-docker.conf \
+    && grep -Fq 'listen.group = www-data' /etc/php/php-fpm.d/zz-docker.conf \
+    && grep -Fq 'listen.mode = 0660' /etc/php/php-fpm.d/zz-docker.conf \
+    && grep -Fq 'user nobody www-data;' /etc/nginx/nginx.conf \
+    && chmod 755 /run.sh /opt/privatebin/configure.php
 
 LABEL io.hass.name="PrivateBin" \
     io.hass.description="Encrypted paste sharing inside Home Assistant" \

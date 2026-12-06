@@ -29,4 +29,19 @@ grep -Fq 'sizelimit = 8388608' "$fixture/conf.php"
 grep -Fq 'discussion = false' "$fixture/conf.php"
 grep -Fq 'fileupload = true' "$fixture/conf.php"
 grep -Fq 'dir = "/data/privatebin"' "$fixture/conf.php"
-echo 'PASS: PrivateBin image and Home Assistant configuration are ready'
+mkdir -p /data
+cp "$fixture/options.json" /data/options.json
+/run.sh >"$fixture/server.log" 2>&1 &
+server_pid=$!
+trap 'kill "$server_pid" 2>/dev/null || true; rm -rf -- "$fixture"' EXIT
+attempt=0
+until wget -Y off -qO /dev/null http://127.0.0.1:8080/ >/dev/null 2>&1; do
+    attempt=$((attempt + 1))
+    if [ "$attempt" -ge 15 ]; then
+        cat "$fixture/server.log"
+        exit 1
+    fi
+    sleep 1
+done
+grep -Fq 'ready to handle connections' "$fixture/server.log"
+echo 'PASS: PrivateBin starts and serves requests with PHP-FPM logging enabled'

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1-dev2
+
+- Keep PHP-FPM logging available to its root supervisor, set the FastCGI socket permissions explicitly, and run Nginx/PHP workers unprivileged.
+- Check that the PrivateBin server starts and serves requests in the runtime smoke test.
+
 ## 2.1.1-dev1
 
 - Align the app release version with the PrivateBin 2.1.1 runtime.

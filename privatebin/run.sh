@@ -21,4 +21,5 @@ chmod 0700 "$DATA_DIR"
 php /opt/privatebin/configure.php "$OPTIONS_FILE" /srv/cfg/conf.php
 
 echo "Starting PrivateBin with persistent storage at $DATA_DIR"
-exec /bin/busybox su -s /bin/sh -c 'export CONFIG_PATH=/srv/cfg; exec /etc/init.d/rc.local' nobody
+export CONFIG_PATH="${CONFIG_PATH:-/srv/cfg}"
+exec /etc/init.d/rc.local
