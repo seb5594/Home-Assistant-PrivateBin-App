@@ -39,6 +39,22 @@ A paste is useful when a message is too long for a chat, when you want to share 
 
 That is enough for private use inside your Home Assistant. The app uses Home Assistant Ingress, so you do not have to open its optional port just to use it yourself.
 
+## Use PrivateBin as a phone or desktop app
+
+PrivateBin includes an upstream web app manifest and app icons. A supported browser can install the website as a **Progressive Web App (PWA)**: it opens in its own window and gets an icon on your home screen or app launcher. There is no separate Play Store or App Store download. This Home Assistant build does not provide offline use, so your device still needs a network connection to reach Home Assistant.
+
+For a lasting home-screen icon, open PrivateBin through a stable **HTTPS** address. Home Assistant Ingress URLs contain an access path tied to your Home Assistant session; use the Home Assistant app/sidebar for Ingress access instead of saving that temporary URL as a permanent PWA. To use the PWA outside Home Assistant, set up a stable HTTPS address through a reverse proxy. Installing the PWA does not add authentication: Ingress uses your Home Assistant login, while direct access may bypass it and should be protected at the proxy.
+
+Install it from the browser:
+
+- **Android:** open the stable HTTPS PrivateBin address in Chrome, tap **⋮ → Install app** or **Add to Home screen**, then confirm.
+- **iPhone/iPad:** open it in Safari, tap **Share → Add to Home Screen**, then tap **Add**. If Safari offers **Open as Web App**, leave it enabled.
+- **Desktop:** open it in Chrome or Edge and choose the install icon in the address bar, or open the browser menu and select **Install PrivateBin**.
+
+If the browser does not offer installation, check that the address uses HTTPS and that the browser supports web app installation. The installed icon is only another way to open the same PrivateBin service; it is not a new server or an access-control feature.
+
+**A handy everyday use:** install the icon on your phone, create a short-lived guest Wi-Fi note when someone visits, and send the link in your family chat. The note is encrypted in the browser and, with the default one-time option on, disappears from the server after its first view.
+
 ## Create and share a paste
 
 1. Open PrivateBin and write or paste your text. You can also attach a small file if attachments are enabled.
@@ -132,6 +148,8 @@ Keep regular backups if you use long-lived pastes. Expired pastes are cleaned up
 
 This app packages upstream PrivateBin with Lighttpd and PHP-FPM. It uses the official PrivateBin image for the application and PHP runtime, removes Nginx from the final image, and serves requests with Lighttpd. The included upstream license terms are in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
 
+The original code and documentation in this repository are published under the MIT License. Bundled PrivateBin code, libraries, icons, and logos retain their own licenses; see [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
+
 [Auf Deutsch lesen](README.de.md).
 
 <!-- support:begin (generated, shared text) -->
@@ -147,7 +165,7 @@ If you like one of my projects or it makes your everyday life a little easier, a
 <!-- license:begin (generated from the license file) -->
 ## License
 
-[![license](https://img.shields.io/static/v1?label=license&message=Apache-2.0&color=5B6770&style=flat)](LICENSE)
+[![license](https://img.shields.io/static/v1?label=license&message=MIT&color=5B6770&style=flat)](LICENSE)
 
-Published under the [Apache License 2.0](LICENSE).
+Published under the [MIT License](LICENSE).
 <!-- license:end -->

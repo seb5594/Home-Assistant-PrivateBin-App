@@ -17,6 +17,22 @@ Ein Paste ist praktisch, wenn eine Nachricht für einen Chat zu lang ist, du etw
 
 Damit kannst du PrivateBin bereits innerhalb deines Home Assistant verwenden. Der Zugriff läuft über Home-Assistant-Ingress. Der optionale Port kann geschlossen bleiben.
 
+## PrivateBin als App auf dem Handy oder Computer nutzen
+
+PrivateBin bringt ein Web-App-Manifest und App-Symbole aus dem Upstream-Projekt mit. Ein unterstützter Browser kann die Webseite als **Progressive Web App (PWA)** installieren: Sie öffnet sich in einem eigenen Fenster und bekommt ein Symbol auf dem Startbildschirm oder im App-Launcher. Ein zusätzlicher Download aus dem Play Store oder App Store ist nicht nötig. Diese Home-Assistant-Version funktioniert nicht offline; dein Gerät braucht weiterhin eine Netzwerkverbindung zu Home Assistant.
+
+Für ein dauerhaftes Symbol auf dem Startbildschirm öffne PrivateBin über eine feste **HTTPS-Adresse**. Home-Assistant-Ingress-Adressen enthalten einen Zugriffspfad, der an deine Home-Assistant-Sitzung gebunden ist. Verwende für Ingress am besten die Home-Assistant-App oder die Seitenleiste, statt diese temporäre Adresse als dauerhafte PWA zu speichern. Soll die PWA auch außerhalb von Home Assistant erreichbar sein, richte eine feste HTTPS-Adresse über einen Reverse-Proxy ein. Die PWA ergänzt keinen Zugriffsschutz: Ingress verwendet deine Home-Assistant-Anmeldung; direkter Zugriff kann sie umgehen und sollte am Proxy geschützt werden.
+
+Installation direkt im Browser:
+
+- **Android:** Öffne die feste HTTPS-Adresse von PrivateBin in Chrome, tippe auf **⋮ → App installieren** oder **Zum Startbildschirm hinzufügen** und bestätige.
+- **iPhone/iPad:** Öffne die Adresse in Safari, tippe auf **Teilen → Zum Home-Bildschirm** und anschließend auf **Hinzufügen**. Falls Safari **Als Web-App öffnen** anbietet, lass die Option eingeschaltet.
+- **Computer:** Öffne die Seite in Chrome oder Edge und wähle das Installationssymbol in der Adressleiste. Alternativ findest du **PrivateBin installieren** im Browsermenü.
+
+Wenn der Browser keine Installation anbietet, prüfe die HTTPS-Adresse und ob dein Browser Web-Apps unterstützt. Das installierte Symbol öffnet denselben PrivateBin-Dienst; es installiert weder einen neuen Server noch zusätzlichen Zugriffsschutz.
+
+**Ein praktischer Alltagseinsatz:** Installiere das Symbol auf deinem Handy, erstelle für Besuch eine kurzlebige Notiz mit dem Gäste-WLAN-Passwort und sende den Link in den Familienchat. Der Browser verschlüsselt den Text; mit der standardmäßig aktivierten Einmalansicht verschwindet er nach dem ersten Aufruf vom Server.
+
 ## Paste erstellen und teilen
 
 1. Öffne PrivateBin und schreibe deinen Text hinein oder füge ihn ein. Kleine Dateien kannst du anhängen, wenn Dateianhänge aktiviert sind.
@@ -109,3 +125,9 @@ Lege regelmäßig Backups an, wenn du Pastes mit langer Laufzeit nutzt. Abgelauf
 - [Home-Assistant-Dokumentation zur App-Konfiguration](https://developers.home-assistant.io/docs/apps/reference/configuration/)
 
 Diese App bündelt das originale PrivateBin mit Lighttpd und PHP-FPM. Anwendung und PHP-Laufzeit stammen aus dem offiziellen PrivateBin-Image; Nginx wird aus dem finalen Image entfernt und Lighttpd bedient die Anfragen. Die vollständigen Lizenzhinweise des Upstreams findest du in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
+
+Der ursprüngliche Code und die Dokumentation dieses Repositorys stehen unter der MIT-Lizenz. Gebündelter PrivateBin-Code, Bibliotheken, Symbole und Logos behalten ihre jeweiligen Lizenzen; siehe [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
+
+## Lizenz
+
+Dieses Projekt ist unter der [MIT-Lizenz](LICENSE) veröffentlicht. Für enthaltene Drittanbieter-Komponenten gelten weiterhin die jeweiligen Upstream-Lizenzen.

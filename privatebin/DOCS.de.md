@@ -13,6 +13,18 @@ PrivateBin ist ein selbst gehosteter Paste-Dienst. Du kannst damit Text oder Cod
 
 Die App ist mit den voreingestellten Werten einsatzbereit. Ingress ermöglicht den Zugriff aus Home Assistant; der optionale direkte Port kann geschlossen bleiben. PrivateBin selbst hat keine Benutzerkonten.
 
+## Optional: als PWA installieren
+
+PrivateBin bringt ein Web-App-Manifest und Symbole mit. Unterstützte Browser können die Seite zum Startbildschirm hinzufügen oder als Desktop-App installieren. Sie öffnet sich in einem eigenen Fenster, verbindet sich aber weiterhin mit derselben Home-Assistant-App. Diese Version hat keinen Offline-Modus und keinen Service Worker.
+
+Verwende für ein dauerhaftes App-Symbol die feste HTTPS-Adresse des Dienstes. Eine Ingress-Adresse enthält einen Home-Assistant-Zugriffspfad und eignet sich möglicherweise nicht als dauerhafte Startadresse. Wenn du nur Ingress nutzt, öffne PrivateBin über die Home-Assistant-App oder Seitenleiste. Für eine PWA außerhalb von Home Assistant richte zuerst eine feste HTTPS-Adresse über einen Reverse-Proxy mit passendem Zugriffsschutz ein; die PWA selbst ergänzt keine Anmeldung, und direkter Zugriff kann die Home-Assistant-Anmeldung umgehen.
+
+- **Android:** Öffne die HTTPS-Adresse in Chrome und wähle **⋮ → App installieren** oder **Zum Startbildschirm hinzufügen**.
+- **iPhone/iPad:** Öffne die Adresse in Safari, wähle **Teilen → Zum Home-Bildschirm** und bestätige.
+- **Computer:** Wähle in Chrome oder Edge das Installationssymbol in der Adressleiste oder **PrivateBin installieren** im Browsermenü.
+
+Ein Download aus dem App Store ist nicht erforderlich. Wenn der Browser keine Installation anbietet, verwende ein Lesezeichen oder prüfe HTTPS-Adresse und Browserunterstützung.
+
 ## Pastes zur einmaligen Ansicht
 
 **„Nach dem Lesen zerstören (Standard)“ ist bei der Erstinstallation aktiviert.** Dadurch ist PrivateBins Option zur einmaligen Ansicht für jeden neuen Paste vorausgewählt. Der Ersteller kann diese Einstellung für einen einzelnen Paste ändern. Sobald die erste Person einen Paste zur einmaligen Ansicht erfolgreich öffnet, entfernt PrivateBin ihn aus dem Serverspeicher. Wenn mehrere Personen den Paste lesen sollen, schalte die Option vor dem Erstellen aus.

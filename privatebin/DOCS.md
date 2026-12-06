@@ -13,6 +13,18 @@ PrivateBin is a self-hosted paste service. It is useful for sharing text or code
 
 The app is ready with its defaults. Ingress provides access from Home Assistant and the optional direct port can remain closed. PrivateBin itself has no user accounts.
 
+## Optional: install it as a PWA
+
+PrivateBin ships a web app manifest and icons. On supported browsers, you can add its page to a phone's home screen or install it as a desktop app. It opens in a separate window but still connects to the same Home Assistant app. This build has no offline mode or service worker.
+
+Use the stable HTTPS address of the service for a permanent app icon. An Ingress URL contains a Home Assistant access path that may not be a reliable permanent start address. If you only use Ingress, open PrivateBin from the Home Assistant app or sidebar. For a PWA that opens outside Home Assistant, first configure a stable HTTPS reverse-proxy address and suitable access control; the PWA itself does not add authentication, and direct access can bypass the Home Assistant login.
+
+- **Android:** in Chrome, open the HTTPS address and select **⋮ → Install app** or **Add to Home screen**.
+- **iPhone/iPad:** in Safari, open the address, select **Share → Add to Home Screen**, then confirm.
+- **Desktop:** in Chrome or Edge, select the install icon in the address bar or choose **Install PrivateBin** from the browser menu.
+
+No app-store download is needed. If installation is not offered, use the browser's bookmark or check the HTTPS address and browser support.
+
 ## One-time pastes
 
 **Burn after reading by default** is on when the app is first installed. It preselects PrivateBin's one-time-view option for each new paste. The author can change the setting on an individual paste. Once the first successful viewer opens a one-time paste, PrivateBin removes it from its server storage. If several people need to read a paste, turn this option off before creating it.
