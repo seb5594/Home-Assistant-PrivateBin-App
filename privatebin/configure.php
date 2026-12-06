@@ -87,6 +87,7 @@ try {
     $passwords = optionBoolean($options, 'enable_passwords', true);
     $discussions = optionBoolean($options, 'enable_discussions', true);
     $fileUploads = optionBoolean($options, 'enable_file_uploads', false);
+    $burnAfterReading = optionBoolean($options, 'burn_after_reading_selected', true);
 
     $languageFallback = $language === 'auto' ? '' : $language;
     // Keep PrivateBin's default policy while allowing the same-origin HA Ingress frame.
@@ -100,7 +101,7 @@ name = %s
 discussion = %s
 password = %s
 fileupload = %s
-burnafterreadingselected = false
+burnafterreadingselected = %s
 defaultformatter = "plaintext"
 sizelimit = %d
 templateselection = false
@@ -143,7 +144,7 @@ batchsize = 10
 class = "Filesystem"
 
 [model_options]
-dir = "/data/privatebin"
+dir = "/config/data"
 ; */
 CONFIG;
     $config = sprintf(
@@ -152,6 +153,7 @@ CONFIG;
         iniBoolean($discussions),
         iniBoolean($passwords),
         iniBoolean($fileUploads),
+        iniBoolean($burnAfterReading),
         $sizeLimit,
         iniString($languageFallback),
         iniString($cspHeader),

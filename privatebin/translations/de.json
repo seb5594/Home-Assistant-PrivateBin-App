@@ -31,6 +31,10 @@
     "enable_file_uploads": {
       "name": "Dateianhänge erlauben",
       "description": "Die Anhangfunktion in PrivateBin anzeigen. Standardmäßig deaktiviert."
+    },
+    "burn_after_reading_selected": {
+      "name": "Nach dem Lesen zerstören (Standard)",
+      "description": "Die einmalige Ansicht für jeden neuen Paste vorauswählen. Der Ersteller kann diese Einstellung für einzelne Pastes ändern."
     }
   },
   "network": {

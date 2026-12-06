@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.1
+
+- Default new pastes to burn after the first successful view, with English and German app settings.
+- Store generated configuration and paste data in Home Assistant's app-config folder at `/config`.
+- Migrate existing `/data/privatebin` paste data without deleting the original copy, and stop safely if both locations contain data.
+- Add beginner-friendly English and German guides for sharing, privacy, backups, and access outside Home Assistant.
+
 ## 2.1.1-dev4
 
 - Allow same-origin framing in both Content-Security-Policy and X-Frame-Options so Home Assistant Ingress works without exposing the direct port.

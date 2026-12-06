@@ -23,35 +23,115 @@
 
 **🇬🇧 English** · [🇩🇪 Deutsch](README.de.md)
 
-## PrivateBin for Home Assistant
+## Your own private paste service
 
-Run your own encrypted paste service alongside Home Assistant. PrivateBin encrypts and decrypts paste contents in the browser; its server stores encrypted data and does not receive the link's encryption key.
+PrivateBin lets you share a short note, a piece of code, or a small attachment through a link. This Home Assistant app runs the service on your own Home Assistant system. You do not need an account with a public paste website, and the default setup works from the Home Assistant sidebar without opening a network port.
 
-## Install
+A paste is useful when a message is too long for a chat, when you want to share a one-time detail, or when you would rather not leave sensitive text sitting in a group conversation.
+
+## Install and open it
 
 1. In Home Assistant, open **Settings → Apps → App store → ⋮ → Repositories**.
-2. Add `https://github.com/seb5594/Home-Assistant-PrivateBin-App` and install **PrivateBin**.
-3. Start the app and open **PrivateBin** from the sidebar or app page.
+2. Add `https://github.com/seb5594/Home-Assistant-PrivateBin-App`.
+3. Install **PrivateBin**, then start it.
+4. Open **PrivateBin** from the sidebar or choose **Open Web UI** on the app page.
 
-It works with the defaults. The page detects each visitor's browser language and keeps the language selector enabled. PrivateBin includes the translations shipped by upstream.
+That is enough for private use inside your Home Assistant. The app uses Home Assistant Ingress, so you do not have to open its optional port just to use it yourself.
 
-## Features
+## Create and share a paste
 
-- Home Assistant Ingress for one-click access with your Home Assistant login.
-- Persistent paste storage and server state under `/data`, included in Home Assistant app backups.
-- Configurable paste expiry, size limit, rate limit, password support, encrypted discussions, and optional attachments.
-- Optional direct port mapping for trusted networks or a reverse proxy.
-- Official PrivateBin 2.1.1 runtime pinned by a multi-architecture image digest.
+1. Open PrivateBin and write or paste your text. You can also attach a small file if attachments are enabled.
+2. Choose an expiry time. Shorter is usually better for private information.
+3. **Burn after reading is selected by default.** With this option selected, the paste is removed after its first successful viewing. You can turn it off for a paste that more than one person needs to read.
+4. Optionally add a password. Send that password through a different channel from the link.
+5. Create the paste and send the complete link only to the intended person.
 
-See the [English app guide](privatebin/DOCS.md) and the [German guide](privatebin/DOCS.de.md) for settings, backups, direct access, and troubleshooting. [Auf Deutsch](README.de.md).
+The recipient opens the link in a browser. If burn-after-reading is on, the first person to open it uses up the paste. It is not a read receipt and it cannot stop someone from copying, saving, photographing, or forwarding the contents after they see them. Treat it as a helpful one-time default, not a promise that the recipient cannot keep a copy.
 
-## Security and sharing
+```mermaid
+flowchart LR
+    A[Write a note in your browser] --> B[Browser encrypts the contents]
+    B --> C[Home Assistant stores encrypted paste data]
+    C --> D[Share the complete link with one person]
+    D --> E[Recipient's browser decrypts it]
+    E --> F{Burn after reading?}
+    F -->|Yes| G[Paste is removed after first successful view]
+    F -->|No| H[Paste remains until its expiry]
+```
 
-Home Assistant Ingress uses Home Assistant authentication. PrivateBin itself has no accounts. The optional direct port is disabled by default; enabling it bypasses Home Assistant login, so use it only on a trusted network or behind HTTPS and access control. Do not expose its plain HTTP port directly to the public internet.
+## Who can use it?
 
-## Upstream
+PrivateBin itself has no user accounts. Anyone with a working link can open that paste, subject to the access route you provide. A few everyday examples:
 
-This project packages [PrivateBin](https://github.com/PrivateBin/PrivateBin) with Lighttpd and PHP-FPM. It reuses the official PrivateBin image for the application and PHP runtime, removes Nginx from the final image, and serves requests with Lighttpd. The full upstream license notices are in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
+- **Family:** share the Wi-Fi guest password or a one-time door code, then let the paste expire quickly.
+- **Friends:** send a game-server address, a private note, or a snippet of code without leaving it in a busy group chat.
+- **Acquaintances or customers:** pass along a delivery detail or a temporary access code.
+- **The legendary broccoli 🥦 seller:** send today's pickup time or order details in a link instead of pinning them in a public comment thread. PrivateBin encrypts the text; it does not make an unsafe sharing route safe, so still send the link only to the right person.
+
+For people who do not have access to your Home Assistant account, see [Sharing with family and friends](#sharing-with-family-and-friends).
+
+## Privacy, encryption, and limits
+
+PrivateBin encrypts and decrypts paste contents in the browser. The encryption key is carried in the part of the link after `#`. Browsers do not send that fragment as part of the HTTP request to the PrivateBin server, so the server stores encrypted paste data without receiving that key from the link. A password can add another layer of protection.
+
+This protects the content in transit to and at the server, but it does not make the service anonymous:
+
+- Your Home Assistant host, network, or reverse proxy may still see connection details such as an IP address, time, and approximate traffic size.
+- Anyone who gets the complete link may be able to read the paste. A password helps only if you keep it separate from the link.
+- The recipient can keep a copy after opening it. Burn-after-reading removes the server's paste after the first successful view; it cannot erase screenshots, downloads, browser memory, or messages already forwarded.
+- Home Assistant Ingress requires a Home Assistant login. The direct port does not; anyone who can reach that port can use the service.
+
+### Does self-hosting help against censorship?
+
+Sometimes. A service you host yourself can reduce dependence on public paste websites and may remain usable when a particular public service or platform is blocked. That only helps while your own Home Assistant address is reachable and the network permits its use. PrivateBin does **not** make a blocked host reachable, hide your identity, or provide an anonymity network. It is a private way to share encrypted content, not a censorship-circumvention tool by itself.
+
+## Sharing with family and friends
+
+The sidebar link works for people signed in to your Home Assistant. To share with someone who has no Home Assistant account, you need to deliberately provide another access route:
+
+1. In the app's **Network** settings, map the optional `8080/tcp` port to a host port, or put the app behind your existing reverse proxy.
+2. Use HTTPS for browser access. Do not expose the plain HTTP port directly to the public internet; PrivateBin's browser cryptography requires a secure browser context.
+3. Add access controls at your reverse proxy if you want to limit who can reach the service. PrivateBin itself does not have user accounts.
+4. Send the recipient the full paste link. Share its optional password separately.
+
+A port mapping is disabled by default. Keep it closed if you only need PrivateBin inside Home Assistant.
+
+## Settings
+
+Open **Settings → Apps → PrivateBin → Configuration** to change the defaults. The options below apply to new pastes; visitors can change some of them for each paste.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Instance name | `PrivateBin` | Name shown in the page title and header. |
+| Fallback language | `auto` | Detects each visitor's browser language. The language selector remains available. |
+| Default expiry | `1week` | Expiry preselected for a new paste. A visitor can choose another supported time, including never. |
+| Paste size limit | `10 MiB` | Maximum size for a paste or comment. Attachments use some of this size for encryption and encoding. |
+| Rate limit | `10 seconds` | Minimum delay between submissions from one visitor. Set to `0` to disable it. |
+| Allow paste passwords | On | Lets the author add an extra password to a paste. |
+| Allow discussions | On | Enables encrypted comments on pastes. |
+| Allow file attachments | Off | Shows or hides the attachment option. |
+| **Burn after reading by default** | **On** | Preselects one-time destruction for each new paste. The author can change it per paste. |
+
+PrivateBin's interface includes the languages shipped by the upstream project. The Home Assistant configuration labels are available in English and German.
+
+## Data, configuration, and backups
+
+Home Assistant mounts the app's own configuration folder at `/config` inside the container. Depending on your Home Assistant version, the host may show it as `/addon_configs/privatebin` or `/app_configs/privatebin`. The Supervisor handles the difference; the app always uses `/config`.
+
+The generated PrivateBin configuration is stored as `/config/conf.php`; encrypted paste files and server state are stored in `/config/data`. Home Assistant includes the app-config folder in app backups. Existing paste files from the older `/data/privatebin` location are copied to the new folder on first start, and the original copy is kept. If both locations already contain different data, the app stops and explains the conflict rather than overwriting either copy.
+
+Keep regular backups if you use long-lived pastes. Expired pastes are cleaned up as new pastes are created; a paste set to **never** does not expire automatically. Removing the app-config data removes its stored pastes.
+
+## Help and documentation
+
+- [Detailed English guide](privatebin/DOCS.md)
+- [Ausführliche deutsche Anleitung](privatebin/DOCS.de.md)
+- [PrivateBin upstream project](https://github.com/PrivateBin/PrivateBin)
+- [Home Assistant app configuration](https://developers.home-assistant.io/docs/apps/reference/configuration/)
+
+This app packages upstream PrivateBin with Lighttpd and PHP-FPM. It uses the official PrivateBin image for the application and PHP runtime, removes Nginx from the final image, and serves requests with Lighttpd. The included upstream license terms are in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
+
+[Auf Deutsch lesen](README.de.md).
 
 <!-- support:begin (generated, shared text) -->
 ## Say thanks ☕

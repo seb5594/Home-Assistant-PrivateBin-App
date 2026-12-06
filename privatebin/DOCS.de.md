@@ -1,52 +1,76 @@
-# PrivateBin für Home Assistant
+# PrivateBin für Home Assistant: ausführliche Anleitung
 
 [English guide](DOCS.md)
 
-PrivateBin ist ein Paste-Dienst zum Teilen von Text und Code. Der Browser verschlüsselt und entschlüsselt Inhalte lokal mit AES-256-GCM. Der Server speichert verschlüsselte Daten; der Schlüssel im Link-Fragment wird nicht an ihn übertragen.
+PrivateBin ist ein selbst gehosteter Paste-Dienst. Du kannst damit Text oder Code über einen Link teilen, ohne den Inhalt dauerhaft in einem öffentlichen Chatverlauf abzulegen. Der Browser verschlüsselt und entschlüsselt den Paste lokal. Der Server speichert verschlüsselte Daten und erhält den Schlüssel aus dem Link nicht.
 
-## Erster Start
+## Installation und erster Start
 
-1. Installiere die App aus diesem Repository und starte sie.
-2. Öffne **PrivateBin** über die Home-Assistant-Seitenleiste oder die App-Seite.
-3. Füge Text ein, wähle eine Ablaufzeit und teile den erzeugten Link.
+1. Füge `https://github.com/seb5594/Home-Assistant-PrivateBin-App` unter **Einstellungen → Apps → App-Store → ⋮ → Repositories** hinzu.
+2. Installiere und starte **PrivateBin**.
+3. Öffne die App über die Home-Assistant-Seitenleiste oder über **Einstellungen → Apps → PrivateBin → Web-Oberfläche öffnen**.
+4. Schreibe einen Paste, wähle eine Ablaufzeit und teile den vollständigen Link mit der gewünschten Person.
 
-Die App ist mit den Standardwerten sofort einsatzbereit. Home-Assistant-Ingress schützt den Seitenleisten-Zugriff mit deinem Home-Assistant-Konto und funktioniert auch bei geschlossenem optionalen Port. PrivateBin selbst hat keine Benutzerkonten.
+Die App ist mit den voreingestellten Werten einsatzbereit. Ingress ermöglicht den Zugriff aus Home Assistant; der optionale direkte Port kann geschlossen bleiben. PrivateBin selbst hat keine Benutzerkonten.
 
-## Sprachen
+## Pastes zur einmaligen Ansicht
 
-Die Oberfläche enthält die Sprachen aus dem PrivateBin-Upstream. Sie erkennt die Browsersprache automatisch und lässt die Sprachauswahl aktiv, sodass jeder Besucher seine eigene Sprache wählen kann. `default_language` bestimmt die Ausweichsprache, falls die Browsersprache nicht verfügbar ist; `auto` verwendet dafür Englisch.
+**„Nach dem Lesen zerstören (Standard)“ ist bei der Erstinstallation aktiviert.** Dadurch ist PrivateBins Option zur einmaligen Ansicht für jeden neuen Paste vorausgewählt. Der Ersteller kann diese Einstellung für einen einzelnen Paste ändern. Sobald die erste Person einen Paste zur einmaligen Ansicht erfolgreich öffnet, entfernt PrivateBin ihn aus dem Serverspeicher. Wenn mehrere Personen den Paste lesen sollen, schalte die Option vor dem Erstellen aus.
 
-## Einstellungen
+Die Funktion kann nicht verhindern, dass ein Empfänger den Inhalt kopiert, speichert, fotografiert oder weiterleitet. Sie ist eine praktische Voreinstellung für kurzlebige Geheimnisse, aber keine Kontrolle über das Gerät einer anderen Person.
+
+## App-Einstellungen
 
 | Einstellung | Standard | Beschreibung |
 | --- | --- | --- |
 | `instance_name` | `PrivateBin` | Name im Seitentitel und in der Kopfzeile. |
-| `default_language` | `auto` | Ausweichsprache. Besucher können die Sprache im Menü selbst wählen. |
-| `default_expiration` | `1week` | Vorausgewählte Ablaufzeit für neue Pastes. Besucher können jede unterstützte Zeit wählen, auch `never`. |
-| `size_limit_mib` | `10` | Maximale Größe für Dokumente oder Kommentare in MiB. |
-| `rate_limit_seconds` | `10` | Mindestabstand zwischen Paste-Übermittlungen desselben Besuchers. Mit `0` wird das Limit deaktiviert. |
-| `enable_passwords` | `true` | Erlaubt einen zusätzlichen Passwortschutz für Pastes. |
+| `default_language` | `auto` | Erkennt die Browsersprache jedes Besuchers. Ist sie nicht verfügbar, verwendet `auto` Englisch als Ausweichsprache. Der Besucher kann die Sprache weiterhin selbst wählen. |
+| `default_expiration` | `1week` | Voreinstellung für neue Pastes. Besucher können eine andere verfügbare Ablaufzeit wählen, auch `never`. |
+| `size_limit_mib` | `10` | Maximale Größe eines Dokuments oder Kommentars. Anhänge unterliegen ebenfalls diesem Limit und benötigen zusätzlichen Platz für Verschlüsselung und Kodierung. |
+| `rate_limit_seconds` | `10` | Mindestabstand zwischen Übermittlungen desselben Besuchers. Mit `0` wird dieses Limit deaktiviert. |
+| `enable_passwords` | `true` | Erlaubt ein zusätzliches Passwort für einen Paste. Teile es über einen anderen Weg als den Link. |
 | `enable_discussions` | `true` | Erlaubt verschlüsselte Kommentare zu Pastes. |
-| `enable_file_uploads` | `false` | Zeigt die Anhangfunktion an. Anhänge unterliegen ebenfalls dem Größenlimit. |
+| `enable_file_uploads` | `false` | Zeigt die PrivateBin-Anhangfunktion an. Anhänge unterliegen dem Größenlimit. |
+| `burn_after_reading_selected` | `true` | Wählt die einmalige Ansicht für neue Pastes vor. Der Ersteller kann dies für jeden Paste ändern. |
 
-## Daten und Backups
+Home Assistant zeigt die Konfigurationsfelder auf Deutsch und Englisch an. Die PrivateBin-Oberfläche enthält die Sprachen des Upstream-Projekts und erkennt die Sprache jedes Browsers.
 
-Pastes, Serversalt und Rate-Limit-Daten liegen unter `/data/privatebin` im dauerhaften App-Verzeichnis. Home Assistant nimmt dieses Verzeichnis in App-Backups auf. Sichere es regelmäßig, wenn du langlebige Pastes verwendest. Beim Deinstallieren und Löschen der App-Daten werden alle Pastes entfernt.
+## Speicherort und Backups
 
-PrivateBin entfernt abgelaufene Pastes normalerweise beim Erstellen neuer Pastes. Pro Bereinigung werden höchstens zehn Dateien gelöscht; bei weiteren abgelaufenen Pastes wird später weiter aufgeräumt. Die Ablaufzeit `never` löscht einen Paste nicht automatisch.
+Die App bindet den Home-Assistant-Konfigurationsordner der App im Container unter `/config` ein. Je nach Generation von Home Assistant erscheint er auf dem Host unter `/addon_configs/privatebin` oder `/app_configs/privatebin`. Die App sollte diese Host-Pfade nicht selbst verwenden; der Supervisor bindet den Ordner unter `/config` ein.
 
-## Teilen außerhalb von Home Assistant
+- Erzeugte PrivateBin-Konfiguration: `/config/conf.php`
+- Paste-Dateien und Serverstatus: `/config/data`
+- Home-Assistant-App-Optionen: `/data/options.json` (wird vom Supervisor verwaltet)
 
-In Home Assistant ist die App über Ingress erreichbar. Die optionale Portzuordnung `8080/tcp` ist standardmäßig deaktiviert. Aktiviere sie in den **Netzwerk**-Einstellungen der App nur, wenn du direkten Zugriff von einem anderen Gerät oder über einen Reverse-Proxy möchtest.
+Home Assistant nimmt die App-Konfiguration in App-Backups auf. Lege regelmäßig Backups an, wenn du Pastes mit langer Laufzeit nutzt. Beim ersten Start nach dieser Speicheränderung werden Dateien aus dem alten Ordner `/data/privatebin` nach `/config/data` kopiert; die alte Kopie wird nicht gelöscht. Enthalten beide Ordner Daten, stoppt die App, statt eine Datenmenge zu überschreiben. Lies dann das App-Protokoll und löse den Konflikt vor dem Neustart.
 
-Direkter Zugriff umgeht die Home-Assistant-Anmeldung. PrivateBin hat keine Benutzerkonten; daher kann jeder, der den Port erreicht, Pastes erstellen. Nutze ein vertrauenswürdiges Netzwerk oder einen Reverse-Proxy mit HTTPS und Zugriffsschutz. Den HTTP-Port nicht ungeschützt öffentlich im Internet freigeben, da Browser für die PrivateBin-Kryptografie einen sicheren Ursprung verlangen.
+PrivateBin bereinigt abgelaufene Pastes, wenn neue Pastes erstellt werden. Ein Paste mit der Ablaufzeit „nie“ wird nicht automatisch entfernt. Wenn du die App-Konfigurationsdaten löschst, werden auch die gespeicherten Pastes gelöscht.
+
+## Zugriff für Personen ohne Home Assistant
+
+Home-Assistant-Ingress verlangt eine Home-Assistant-Anmeldung. Familie oder Freunde ohne Konto können eine Ingress-Seite nicht allein mit dem Paste-Link öffnen. Wenn der Dienst auch außerhalb deines HA-Kontos erreichbar sein soll, richte bewusst einen anderen Netzwerkzugriff ein:
+
+1. Ordne den optionalen Port `8080/tcp` in den **Netzwerk**-Einstellungen der App einem Host-Port zu oder leite Anfragen über einen Reverse-Proxy.
+2. Stelle den Zugriff über HTTPS bereit. Browser benötigen für die PrivateBin-Kryptografie einen sicheren Ursprung.
+3. Ergänze bei Bedarf Zugriffsschutz im Reverse-Proxy. PrivateBin selbst hat keine Benutzerkonten.
+4. Sende den vollständigen Paste-Link nur an den vorgesehenen Empfänger. Ein Passwort teilst du getrennt davon.
+
+Der Port ist standardmäßig deaktiviert. Direkter Zugriff umgeht die Home-Assistant-Anmeldung. Jeder, der den zugeordneten Port erreichen kann, kann Pastes erstellen. Den HTTP-Port nicht direkt öffentlich ins Internet stellen.
+
+## Privatsphäre und Zensur
+
+Der Browser verschlüsselt den Paste-Inhalt. Der Schlüssel steht im Link hinter `#`; der Browser sendet diesen Teil nicht als Bestandteil seiner Anfrage an den Server. Der Host, das Netzwerk oder der Reverse-Proxy können trotzdem einige Verbindungsdaten sehen, etwa IP-Adresse, Zeitpunkt und ungefähre Datenmenge. Ein Empfänger kann eine Kopie behalten, nachdem er den Paste geöffnet hat.
+
+Ein selbst gehosteter Dienst kann unabhängiger von öffentlichen Paste-Webseiten machen und erreichbar bleiben, wenn genau diese Plattform gesperrt ist. Er umgeht keine Netzsperre gegen deinen eigenen Host, bietet keine Anonymität und ersetzt kein Werkzeug zur Umgehung von Netzsperren auf Netzwerkebene. Er funktioniert nur, wenn deine Home-Assistant-Adresse erreichbar ist und das jeweilige Netzwerk die Nutzung zulässt.
 
 ## Fehlersuche
 
-- Wenn sich kein Paste erstellen lässt, prüfe den freien Speicherplatz auf dem Home-Assistant-Host und das App-Protokoll.
-- Wenn PrivateBin nicht in der Seitenleiste erscheint, öffne **Einstellungen → Apps → PrivateBin → Web-Oberfläche öffnen**.
-- Wenn ein größerer Anhang abgewiesen wird, verkleinere ihn. Der Request enthält zusätzlich Kodierungs- und Verschlüsselungsdaten.
+- **Ein Paste kann nicht gespeichert werden:** Prüfe den freien Speicherplatz auf dem Home-Assistant-Host und lies das App-Protokoll.
+- **Die App erscheint nicht in der Seitenleiste:** Öffne **Einstellungen → Apps → PrivateBin → Web-Oberfläche öffnen**.
+- **Beim Start werden Daten in `/data/privatebin` und `/config/data` gemeldet:** Stoppe die App, sichere beide Kopien, entscheide, welche Daten du behalten oder zusammenführen möchtest, und starte anschließend neu. Die App lässt beide Kopien absichtlich unverändert.
+- **Ein Anhang wird abgewiesen:** Verkleinere ihn. Verschlüsselte und kodierte Daten sind größer als die Originaldatei.
 
 ## Upstream-Projekt
 
-Diese App bündelt [PrivateBin 2.1.1](https://github.com/PrivateBin/PrivateBin) mit Lighttpd und PHP-FPM. Das offizielle PrivateBin-Image liefert Anwendung und PHP-Laufzeit; Nginx wird aus dem finalen Image entfernt. Die vollständigen Lizenzhinweise stehen in [UPSTREAM-LICENSE.md](UPSTREAM-LICENSE.md).
+Diese App bündelt [PrivateBin 2.1.1](https://github.com/PrivateBin/PrivateBin) mit Lighttpd und PHP-FPM. Anwendung und PHP-Laufzeit stammen aus dem offiziellen PrivateBin-Image; Nginx wird aus dem finalen Image entfernt und Lighttpd bedient die Anfragen. Die enthaltenen Lizenzhinweise stehen in [UPSTREAM-LICENSE.md](UPSTREAM-LICENSE.md).

@@ -1,5 +1,5 @@
 name: PrivateBin
-version: 2.1.1-dev4
+version: 2.1.1
 slug: privatebin
 description: Encrypted, self-hosted paste sharing with Home Assistant Ingress
 url: https://github.com/seb5594/Home-Assistant-PrivateBin-App
@@ -16,6 +16,10 @@ init: false
 apparmor: true
 ingress: true
 ingress_port: 8080
+map:
+  - type: app_config
+    path: /config
+    read_only: false
 panel_title: PrivateBin
 panel_icon: mdi:note-text
 panel_admin: false
@@ -31,6 +35,7 @@ options:
   enable_passwords: true
   enable_discussions: true
   enable_file_uploads: false
+  burn_after_reading_selected: true
 schema:
   instance_name: str
   default_language: list(auto|ar|bg|ca|co|cs|de|el|en|es|et|fa|fi|fr|he|hi|hu|id|it|ja|jbo|ko|ku|la|lt|nl|no|oc|pl|pt|ro|ru|sk|sl|sv|th|tr|uk|zh|zh-tw)
@@ -40,3 +45,4 @@ schema:
   enable_passwords: bool
   enable_discussions: bool
   enable_file_uploads: bool
+  burn_after_reading_selected: bool

@@ -31,6 +31,10 @@
     "enable_file_uploads": {
       "name": "Allow file attachments",
       "description": "Show the attachment option in PrivateBin. Disabled by default."
+    },
+    "burn_after_reading_selected": {
+      "name": "Burn after reading by default",
+      "description": "Preselect one-time destruction for each new paste. The author can change this for an individual paste."
     }
   },
   "network": {
