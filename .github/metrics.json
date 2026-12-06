@@ -1,0 +1,11 @@
+{
+  "image_pulls": 10,
+  "image_size": {
+    "aarch64": 44985413,
+    "amd64": 44809318,
+    "armhf": 18848657,
+    "armv7": 17906843,
+    "i386": 19324823
+  },
+  "runtime_tests": 1
+}
