@@ -1,5 +1,5 @@
 {
-  "image_pulls": 50,
+  "image_pulls": 60,
   "image_size": {
     "aarch64": 49256885,
     "amd64": 49031262,
