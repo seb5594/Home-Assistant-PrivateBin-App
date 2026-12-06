@@ -48,4 +48,5 @@ until wget -Y off -qO /dev/null http://127.0.0.1:8080/ >/dev/null 2>&1; do
     sleep 1
 done
 grep -Fq 'ready to handle connections' "$fixture/server.log"
-echo 'PASS: PrivateBin starts and serves requests with PHP-FPM logging enabled'
+grep -Fq 'lighttpd/' "$fixture/server.log"
+echo 'PASS: PrivateBin starts and serves requests with Lighttpd and PHP-FPM logging enabled'
