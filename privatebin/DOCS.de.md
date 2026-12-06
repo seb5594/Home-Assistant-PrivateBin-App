@@ -49,4 +49,4 @@ Direkter Zugriff umgeht die Home-Assistant-Anmeldung. PrivateBin hat keine Benut
 
 ## Upstream-Projekt
 
-Diese App bündelt [PrivateBin 2.1.1](https://github.com/PrivateBin/PrivateBin) mit dessen offiziellem [Nginx- und PHP-FPM-Image](https://github.com/PrivateBin/docker-nginx-fpm-alpine). Die vollständigen Lizenzhinweise stehen in [UPSTREAM-LICENSE.md](UPSTREAM-LICENSE.md).
+Diese App bündelt [PrivateBin 2.1.1](https://github.com/PrivateBin/PrivateBin) mit Lighttpd und PHP-FPM. Das offizielle PrivateBin-Image liefert Anwendung und PHP-Laufzeit; Nginx wird aus dem finalen Image entfernt. Die vollständigen Lizenzhinweise stehen in [UPSTREAM-LICENSE.md](UPSTREAM-LICENSE.md).

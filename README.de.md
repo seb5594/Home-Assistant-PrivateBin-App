@@ -28,4 +28,4 @@ Home-Assistant-Ingress verwendet die Home-Assistant-Anmeldung. PrivateBin selbst
 
 ## Upstream
 
-Dieses Projekt bündelt [PrivateBin](https://github.com/PrivateBin/PrivateBin) mit dessen offiziellem [Nginx- und PHP-FPM-Image](https://github.com/PrivateBin/docker-nginx-fpm-alpine). Die vollständigen Upstream-Lizenzhinweise stehen in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
+Dieses Projekt bündelt [PrivateBin](https://github.com/PrivateBin/PrivateBin) mit Lighttpd und PHP-FPM. Es übernimmt Anwendung und PHP-Laufzeit aus dem offiziellen PrivateBin-Image, entfernt Nginx aus dem finalen Image und bedient Anfragen mit Lighttpd. Die vollständigen Upstream-Lizenzhinweise stehen in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).

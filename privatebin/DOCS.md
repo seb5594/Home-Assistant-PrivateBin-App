@@ -49,4 +49,4 @@ Direct access bypasses Home Assistant login. PrivateBin has no account system, s
 
 ## Upstream project
 
-This app packages [PrivateBin 2.1.1](https://github.com/PrivateBin/PrivateBin) using its official [Nginx and PHP-FPM image](https://github.com/PrivateBin/docker-nginx-fpm-alpine). See [UPSTREAM-LICENSE.md](UPSTREAM-LICENSE.md) for the included upstream license terms.
+This app packages [PrivateBin 2.1.1](https://github.com/PrivateBin/PrivateBin) with Lighttpd and PHP-FPM. The official PrivateBin image supplies the application and PHP runtime; Nginx is removed from the final image. See [UPSTREAM-LICENSE.md](UPSTREAM-LICENSE.md) for the included upstream license terms.

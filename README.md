@@ -51,7 +51,7 @@ Home Assistant Ingress uses Home Assistant authentication. PrivateBin itself has
 
 ## Upstream
 
-This project packages [PrivateBin](https://github.com/PrivateBin/PrivateBin) using its official [Nginx and PHP-FPM image](https://github.com/PrivateBin/docker-nginx-fpm-alpine). The full upstream license notices are in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
+This project packages [PrivateBin](https://github.com/PrivateBin/PrivateBin) with Lighttpd and PHP-FPM. It reuses the official PrivateBin image for the application and PHP runtime, removes Nginx from the final image, and serves requests with Lighttpd. The full upstream license notices are in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
 
 <!-- support:begin (generated, shared text) -->
 ## Say thanks ☕

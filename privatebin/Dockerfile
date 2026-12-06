@@ -1,15 +1,22 @@
 ARG BUILD_FROM=ghcr.io/privatebin/nginx-fpm-alpine:2.1.1-alpine3.24-php8.5.13@sha256:2e2674fa2f8b18a263fe5577841a6959c5954cd09b9a5476d80a422c277f5a1a
+ARG BUILD_FROM_LEGACY=ghcr.io/privatebin/nginx-fpm-alpine:2.1.1-alpine3.24-php8.5.13@sha256:2e2674fa2f8b18a263fe5577841a6959c5954cd09b9a5476d80a422c277f5a1a
+# renovate: datasource=repology depName=alpine_3_24/lighttpd
+ARG LIGHTTPD_VERSION=1.4.85-r0
 FROM ${BUILD_FROM}
 
-ARG BUILD_VERSION=2.1.1-dev2
+ARG BUILD_VERSION=2.1.1-dev3
 ARG BUILD_ARCH=amd64
+ARG LIGHTTPD_VERSION
 
 # The root supervisor prepares /data and opens stderr; service workers drop privileges.
 # hadolint ignore=DL3002
 USER 0:0
 COPY configure.php /opt/privatebin/configure.php
 COPY run.sh /run.sh
-RUN if [ -f /etc/php/php-fpm.d/zz-docker.conf ]; then \
+RUN apk add --no-cache lighttpd=${LIGHTTPD_VERSION} \
+    && apk del nginx \
+    && if ! grep -Fq 'www-data:' /etc/group; then addgroup -S -g 82 www-data; fi \
+    && if [ -f /etc/php/php-fpm.d/zz-docker.conf ]; then \
         sed -i '/^\[www\]/a user = nobody' /etc/php/php-fpm.d/zz-docker.conf \
         && sed -i '/^\[www\]/a group = www-data' /etc/php/php-fpm.d/zz-docker.conf \
         && sed -i '/^\[www\]/a listen.owner = nobody' /etc/php/php-fpm.d/zz-docker.conf \
@@ -21,11 +28,11 @@ RUN if [ -f /etc/php/php-fpm.d/zz-docker.conf ]; then \
         && grep -Fq 'listen.group = www-data' /etc/php/php-fpm.d/zz-docker.conf \
         && grep -Fq 'listen.mode = 0660' /etc/php/php-fpm.d/zz-docker.conf; \
     fi \
-    && if [ -f /etc/nginx/nginx.conf ]; then \
-        sed -i '1i user nobody www-data;' /etc/nginx/nginx.conf \
-        && grep -Fq 'user nobody www-data;' /etc/nginx/nginx.conf; \
-    fi \
+    && rm -rf /etc/s6/services/nginx \
     && chmod 755 /run.sh /opt/privatebin/configure.php
+COPY lighttpd.conf /etc/lighttpd/lighttpd.conf
+COPY lighttpd.run /etc/s6/services/lighttpd/run
+RUN chmod 755 /etc/s6/services/lighttpd/run
 
 LABEL io.hass.name="PrivateBin" \
     io.hass.description="Encrypted paste sharing inside Home Assistant" \

@@ -19,8 +19,12 @@ JSON
 test -x /run.sh
 test -f /var/www/index.php
 test -f /srv/lib/Controller.php
-test -f /etc/nginx/http.d/site.conf
-test -f /etc/s6/services/nginx/run
+test -x /usr/sbin/lighttpd
+test ! -x /usr/sbin/nginx
+test -f /etc/lighttpd/mod_fastcgi_fpm.conf
+test -f /etc/s6/services/lighttpd/run
+test ! -e /etc/s6/services/nginx/run
+lighttpd -tt -f /etc/lighttpd/lighttpd.conf
 php /opt/privatebin/configure.php "$fixture/options.json" "$fixture/conf.php"
 grep -Fq 'name = "CI PrivateBin"' "$fixture/conf.php"
 grep -Fq 'languageselection = true' "$fixture/conf.php"

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1-dev3
+
+- Serve PrivateBin through Lighttpd instead of Nginx while keeping PHP-FPM workers unprivileged.
+- Keep the upstream PrivateBin runtime base on all supported architectures and verify Lighttpd startup in the runtime smoke test.
+
 ## 2.1.1-dev2
 
 - Keep PHP-FPM logging available to its root supervisor, set the FastCGI socket permissions explicitly, and run Nginx/PHP workers unprivileged.
