@@ -1,0 +1,39 @@
+{
+  "configuration": {
+    "instance_name": {
+      "name": "Instance name",
+      "description": "Name shown in the PrivateBin page title and header."
+    },
+    "default_language": {
+      "name": "Fallback language",
+      "description": "Browser languages are detected automatically. This language is used when the browser language is not available; the page language selector stays enabled."
+    },
+    "default_expiration": {
+      "name": "Default paste expiry",
+      "description": "Expiry preselected when a visitor creates a new paste. Visitors can choose a different expiry, including never."
+    },
+    "size_limit_mib": {
+      "name": "Paste size limit (MiB)",
+      "description": "Maximum size for a paste or comment, from 1 to 10 MiB. Attachments include encoding overhead."
+    },
+    "rate_limit_seconds": {
+      "name": "Rate limit (seconds)",
+      "description": "Minimum delay between paste submissions from one visitor. Set to 0 to disable the limit."
+    },
+    "enable_passwords": {
+      "name": "Allow paste passwords",
+      "description": "Let visitors add an extra password to their encrypted pastes."
+    },
+    "enable_discussions": {
+      "name": "Allow discussions",
+      "description": "Enable encrypted comments on pastes."
+    },
+    "enable_file_uploads": {
+      "name": "Allow file attachments",
+      "description": "Show the attachment option in PrivateBin. Disabled by default."
+    }
+  },
+  "network": {
+    "8080/tcp": "Optional direct HTTP port. It is not exposed by default; use a trusted network or an HTTPS reverse proxy."
+  }
+}

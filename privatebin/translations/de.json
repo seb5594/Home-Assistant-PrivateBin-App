@@ -1,0 +1,39 @@
+{
+  "configuration": {
+    "instance_name": {
+      "name": "Instanzname",
+      "description": "Name im Seitentitel und in der Kopfzeile von PrivateBin."
+    },
+    "default_language": {
+      "name": "Ausweichsprache",
+      "description": "Die Browsersprache wird automatisch erkannt. Diese Sprache greift, wenn die Browsersprache nicht verfügbar ist; die Sprachauswahl auf der Seite bleibt aktiv."
+    },
+    "default_expiration": {
+      "name": "Standardablaufzeit",
+      "description": "Vorausgewählte Ablaufzeit für neue Pastes. Besucher können eine andere Zeit wählen, auch unbegrenzt."
+    },
+    "size_limit_mib": {
+      "name": "Größenlimit (MiB)",
+      "description": "Maximale Größe für Paste oder Kommentar, von 1 bis 10 MiB. Anhänge benötigen zusätzlichen Platz für Kodierung und Verschlüsselung."
+    },
+    "rate_limit_seconds": {
+      "name": "Rate-Limit (Sekunden)",
+      "description": "Mindestabstand zwischen Paste-Übermittlungen desselben Besuchers. Mit 0 wird das Limit deaktiviert."
+    },
+    "enable_passwords": {
+      "name": "Paste-Passwörter erlauben",
+      "description": "Besucher können verschlüsselte Pastes zusätzlich mit einem Passwort schützen."
+    },
+    "enable_discussions": {
+      "name": "Diskussionen erlauben",
+      "description": "Verschlüsselte Kommentare zu Pastes aktivieren."
+    },
+    "enable_file_uploads": {
+      "name": "Dateianhänge erlauben",
+      "description": "Die Anhangfunktion in PrivateBin anzeigen. Standardmäßig deaktiviert."
+    }
+  },
+  "network": {
+    "8080/tcp": "Optionaler direkter HTTP-Port. Standardmäßig nicht freigegeben; nur in einem vertrauenswürdigen Netzwerk oder hinter einem HTTPS-Reverse-Proxy verwenden."
+  }
+}
