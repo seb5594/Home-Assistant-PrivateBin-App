@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1-5
+
+- Recalculate PrivateBin's `privatebin.js` Subresource Integrity hash after the Home Assistant patch so browsers run the app instead of leaving the startup screen stuck on “Loading…”.
+
 ## 2.1.1-4
 
 - Explicitly request JSON from the PrivateBin API so paste reads still work when a reverse proxy removes the custom `X-Requested-With` header.

@@ -75,6 +75,15 @@ function iniBoolean(bool $value): string
     return $value ? 'true' : 'false';
 }
 
+function fileSri(string $path): string
+{
+    $digest = hash_file('sha512', $path, true);
+    if ($digest === false) {
+        throw new RuntimeException("Unable to calculate SRI hash for asset: $path");
+    }
+    return 'sha512-' . base64_encode($digest);
+}
+
 try {
     $optionsPath = $argv[1] ?? '/data/options.json';
     $outputPath = $argv[2] ?? '/srv/cfg/conf.php';
@@ -116,6 +125,8 @@ try {
 
     $sizeLimit = optionInteger($options, 'size_limit_mib', 10, 1, 10) * 1024 * 1024;
     $rateLimit = optionInteger($options, 'rate_limit_seconds', 10, 0, 3600);
+    // The Docker build patches this upstream asset, so its original SRI hash is stale.
+    $privatebinScriptSri = fileSri('/var/www/js/privatebin.js');
     $passwords = optionBoolean($options, 'enable_passwords', true);
     $discussions = optionBoolean($options, 'enable_discussions', true);
     $fileUploads = optionBoolean($options, 'enable_file_uploads', false);
@@ -178,6 +189,9 @@ class = "Filesystem"
 
 [model_options]
 dir = "/config/data"
+
+[sri]
+js/privatebin.js = %s
 ; */
 CONFIG;
     $config = sprintf(
@@ -192,7 +206,8 @@ CONFIG;
         iniString($languageFallback),
         iniString($cspHeader),
         iniString($expiration),
-        $rateLimit
+        $rateLimit,
+        iniString($privatebinScriptSri)
     );
 
     $temporaryPath = $outputPath . '.tmp';
