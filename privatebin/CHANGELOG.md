@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1-0
+
+- Center and constrain the web UI content on wide desktop screens and improve the responsive spacing of paste actions.
+- Add a centered developer attribution, Germany link, Home Assistant Hub link, and support button to the web UI footer.
+- Retain the Lighttpd query-string rewrite fix so paste reads return their JSON data.
+
 ## 2.1.1-6
 
 - Preserve query strings in Lighttpd's front-controller rewrite so PrivateBin can read pastes through its JSON API instead of returning an empty `200` response.

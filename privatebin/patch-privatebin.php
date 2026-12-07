@@ -37,7 +37,8 @@ try {
         '/srv/tpl/bootstrap5.php',
         '<meta name="robots" content="noindex" />',
         '<meta name="robots" content="noindex" />' . PHP_EOL .
-        '        <meta name="privatebin-public-url" content="<?php echo I18n::encode($BASEPATH); ?>" />'
+        '        <meta name="privatebin-public-url" content="<?php echo I18n::encode($BASEPATH); ?>" />' . PHP_EOL .
+        '        <link type="text/css" rel="stylesheet" href="css/home-assistant.css" />'
     );
 
     replaceExactlyOnce(
@@ -58,6 +59,20 @@ try {
         '/var/www/js/privatebin.js',
         "            history.pushState({ type: 'newpaste' }, document.title, url);",
         "            history.pushState({ type: 'newpaste' }, document.title, localUrl);"
+    );
+
+    replaceExactlyOnce(
+        '/srv/tpl/bootstrap5.php',
+        "\t\t</footer>",
+        "\t\t\t<div class=\"ha-footer-personal\">\n" .
+        "\t\t\t\t<p><a href=\"https://github.com/seb5594/Home-Assistant-PrivateBin-App\" target=\"_blank\" rel=\"noopener noreferrer\">Application developed by seb5594 (Sebastian Schmidt)</a></p>\n" .
+        "\t\t\t\t<p><a href=\"https://github.com/seb5594\" target=\"_blank\" rel=\"noopener noreferrer\">Made with ♥ in Germany 🇩🇪</a></p>\n" .
+        "\t\t\t\t<div class=\"ha-footer-buttons\">\n" .
+        "\t\t\t\t\t<a class=\"btn btn-outline-secondary\" href=\"https://github.com/seb5594/Home-Assistant-Hub\" target=\"_blank\" rel=\"noopener noreferrer\">My Home Assistant Hub</a>\n" .
+        "\t\t\t\t\t<a class=\"btn btn-primary\" href=\"https://buymeacoffee.com/seb5594\" target=\"_blank\" rel=\"noopener noreferrer\">Support my work ☕🍺</a>\n" .
+        "\t\t\t\t</div>\n" .
+        "\t\t\t</div>\n" .
+        "\t\t</footer>"
     );
 } catch (Throwable $error) {
     fwrite(STDERR, 'PrivateBin integration patch error: ' . $error->getMessage() . PHP_EOL);

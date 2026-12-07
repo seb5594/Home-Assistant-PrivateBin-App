@@ -1,5 +1,5 @@
 name: PrivateBin
-version: 2.1.1-6
+version: 2.1.1-0
 slug: privatebin
 description: Encrypted, self-hosted paste sharing with Home Assistant Ingress
 url: https://github.com/seb5594/Home-Assistant-PrivateBin-App

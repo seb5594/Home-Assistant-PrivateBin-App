@@ -4,7 +4,7 @@ ARG BUILD_FROM_LEGACY=ghcr.io/privatebin/nginx-fpm-alpine:2.1.1-alpine3.24-php8.
 ARG LIGHTTPD_VERSION=1.4.85-r0
 FROM ${BUILD_FROM}
 
-ARG BUILD_VERSION=2.1.1-6
+ARG BUILD_VERSION=2.1.1-0
 ARG BUILD_ARCH=amd64
 ARG LIGHTTPD_VERSION
 
@@ -14,6 +14,7 @@ USER 0:0
 COPY configure.php /opt/privatebin/configure.php
 COPY patch-privatebin.php /opt/privatebin/patch-privatebin.php
 COPY migrate-data.sh /opt/privatebin/migrate-data.sh
+COPY home-assistant.css /var/www/css/home-assistant.css
 COPY run.sh /run.sh
 # Upstream denies all framing; Home Assistant Ingress is same-origin.
 RUN apk add --no-cache lighttpd=${LIGHTTPD_VERSION} \
