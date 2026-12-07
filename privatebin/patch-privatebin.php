@@ -28,7 +28,7 @@ try {
     );
 
     replaceExactlyOnce(
-        '/srv/js/privatebin.js',
+        '/var/www/js/privatebin.js',
         "            const baseUri = Helper.baseUri() + '?',\n" .
         "                url = baseUri + data.id + (TopNav.getBurnAfterReading() ? loadConfirmPrefix : '#') + CryptTool.base58encode(data.encryptionKey),\n" .
         "                deleteUrl = baseUri + 'pasteid=' + data.id + '&deletetoken=' + data.deletetoken;",
@@ -42,7 +42,7 @@ try {
     );
 
     replaceExactlyOnce(
-        '/srv/js/privatebin.js',
+        '/var/www/js/privatebin.js',
         "            history.pushState({ type: 'newpaste' }, document.title, url);",
         "            history.pushState({ type: 'newpaste' }, document.title, localUrl);"
     );
