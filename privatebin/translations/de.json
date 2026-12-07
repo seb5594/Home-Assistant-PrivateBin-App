@@ -4,6 +4,10 @@
       "name": "Instanzname",
       "description": "Name im Seitentitel und in der Kopfzeile von PrivateBin."
     },
+    "public_url": {
+      "name": "Öffentliche Paste-Adresse",
+      "description": "Optionale öffentliche HTTPS-Basisadresse für Paste-Links, zum Beispiel https://privatebin.example.com/. Leer lassen, um die aktuell geöffnete Adresse zu verwenden. Einen Reverse-Proxy-Pfad mit angeben."
+    },
     "default_language": {
       "name": "Ausweichsprache",
       "description": "Die Browsersprache wird automatisch erkannt. Diese Sprache greift, wenn die Browsersprache nicht verfügbar ist; die Sprachauswahl auf der Seite bleibt aktiv."

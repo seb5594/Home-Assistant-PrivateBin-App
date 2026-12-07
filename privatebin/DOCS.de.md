@@ -36,6 +36,7 @@ Die Funktion kann nicht verhindern, dass ein Empfänger den Inhalt kopiert, spei
 | Einstellung | Standard | Beschreibung |
 | --- | --- | --- |
 | `instance_name` | `PrivateBin` | Name im Seitentitel und in der Kopfzeile. |
+| `public_url` | `""` | Optionale HTTPS-Basisadresse für neu erstellte Paste- und Löschlinks. Trage die öffentliche Reverse-Proxy-Adresse einschließlich eines eventuellen Unterpfads ein; die App ergänzt den abschließenden Schrägstrich. Leer lassen, um die aktuell geöffnete Adresse wie Home-Assistant-Ingress zu verwenden. Bereits erstellte Links ändern sich dadurch nicht. |
 | `default_language` | `auto` | Erkennt die Browsersprache jedes Besuchers. Ist sie nicht verfügbar, verwendet `auto` Englisch als Ausweichsprache. Der Besucher kann die Sprache weiterhin selbst wählen. |
 | `default_expiration` | `1week` | Voreinstellung für neue Pastes. Besucher können eine andere verfügbare Ablaufzeit wählen, auch `never`. |
 | `size_limit_mib` | `10` | Maximale Größe eines Dokuments oder Kommentars. Anhänge unterliegen ebenfalls diesem Limit und benötigen zusätzlichen Platz für Verschlüsselung und Kodierung. |
@@ -65,8 +66,9 @@ Home-Assistant-Ingress verlangt eine Home-Assistant-Anmeldung. Familie oder Freu
 
 1. Ordne den optionalen Port `8080/tcp` in den **Netzwerk**-Einstellungen der App einem Host-Port zu oder leite Anfragen über einen Reverse-Proxy.
 2. Stelle den Zugriff über HTTPS bereit. Browser benötigen für die PrivateBin-Kryptografie einen sicheren Ursprung.
-3. Ergänze bei Bedarf Zugriffsschutz im Reverse-Proxy. PrivateBin selbst hat keine Benutzerkonten.
-4. Sende den vollständigen Paste-Link nur an den vorgesehenen Empfänger. Ein Passwort teilst du getrennt davon.
+3. Setze `public_url` in der App-Konfiguration auf die genaue öffentliche Basisadresse, zum Beispiel `https://privatebin.example.com/`. Falls der Proxy PrivateBin unter einem Unterpfad bereitstellt, gib ihn mit an, etwa `https://example.com/paste/`.
+4. Richte deinen Reverse-Proxy so ein, dass diese Adresse auf den App-Port `8080` zeigt. Ergänze Zugriffsschutz, wenn du den Zugriff begrenzen möchtest; PrivateBin selbst hat keine Benutzerkonten.
+5. Sende den vollständigen Paste-Link nur an den vorgesehenen Empfänger. Ein Passwort teilst du getrennt davon.
 
 Der Port ist standardmäßig deaktiviert. Direkter Zugriff umgeht die Home-Assistant-Anmeldung. Jeder, der den zugeordneten Port erreichen kann, kann Pastes erstellen. Den HTTP-Port nicht direkt öffentlich ins Internet stellen.
 

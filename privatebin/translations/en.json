@@ -4,6 +4,10 @@
       "name": "Instance name",
       "description": "Name shown in the PrivateBin page title and header."
     },
+    "public_url": {
+      "name": "Public share URL",
+      "description": "Optional public HTTPS base URL for paste links, such as https://privatebin.example.com/. Leave blank to use the current address. Include any reverse-proxy path."
+    },
     "default_language": {
       "name": "Fallback language",
       "description": "Browser languages are detected automatically. This language is used when the browser language is not available; the page language selector stays enabled."

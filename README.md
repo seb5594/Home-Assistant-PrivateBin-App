@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fseb5594%2FHome-Assistant-Apps"><img src="https://img.shields.io/static/v1?label=Home%20Assistant&amp;message=Add%20app%20repository&amp;color=18BCF2&amp;logo=homeassistant&amp;logoColor=white&amp;style=for-the-badge" alt="Home Assistant" height="28"></a><br>
-  <a href="https://github.com/seb5594/Home-Assistant-PrivateBin-App/releases/tag/v2.1.1-2"><img src="https://img.shields.io/static/v1?label=app%20version&amp;message=2.1.1-2&amp;color=1877A5&amp;style=for-the-badge" alt="app version" height="28"></a>
+  <a href="https://github.com/seb5594/Home-Assistant-PrivateBin-App/releases/tag/v2.1.1-3"><img src="https://img.shields.io/static/v1?label=app%20version&amp;message=2.1.1-3&amp;color=1877A5&amp;style=for-the-badge" alt="app version" height="28"></a>
   <img src="https://img.shields.io/static/v1?label=image%20pulls&amp;message=60&amp;color=1877A5&amp;style=for-the-badge" alt="image pulls" height="28"><br>
   <img src="https://img.shields.io/static/v1?label=stage&amp;message=stable&amp;color=2F855A&amp;style=flat" alt="stage" height="20">
   <img src="https://img.shields.io/static/v1?label=ingress&amp;message=enabled&amp;color=7C3AED&amp;style=flat" alt="ingress" height="20">
@@ -108,8 +108,9 @@ The sidebar link works for people signed in to your Home Assistant. To share wit
 
 1. In the app's **Network** settings, map the optional `8080/tcp` port to a host port, or put the app behind your existing reverse proxy.
 2. Use HTTPS for browser access. Do not expose the plain HTTP port directly to the public internet; PrivateBin's browser cryptography requires a secure browser context.
-3. Add access controls at your reverse proxy if you want to limit who can reach the service. PrivateBin itself does not have user accounts.
-4. Send the recipient the full paste link. Share its optional password separately.
+3. In **Settings → Apps → PrivateBin → Configuration**, set **Public share URL** to the address people will use, for example `https://privatebin.example.com/`. Include a path prefix if your proxy uses one. The app adds the final slash automatically. Leave it blank when you use only Ingress; links then use the current address.
+4. Configure your reverse proxy to route that exact HTTPS address to the app's port `8080`. Add access controls if you want to limit who can reach it; PrivateBin itself does not have user accounts.
+5. Send the recipient the full paste link. Share its optional password separately.
 
 A port mapping is disabled by default. Keep it closed if you only need PrivateBin inside Home Assistant.
 
@@ -120,6 +121,7 @@ Open **Settings → Apps → PrivateBin → Configuration** to change the defaul
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Instance name | `PrivateBin` | Name shown in the page title and header. |
+| Public share URL | Empty | Optional HTTPS base URL used for newly created paste and delete links. Use the same public address configured in your reverse proxy. Existing links do not change. |
 | Fallback language | `auto` | Detects each visitor's browser language. The language selector remains available. |
 | Default expiry | `1week` | Expiry preselected for a new paste. A visitor can choose another supported time, including never. |
 | Paste size limit | `10 MiB` | Maximum size for a paste or comment. Attachments use some of this size for encryption and encoding. |

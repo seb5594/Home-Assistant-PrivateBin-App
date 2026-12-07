@@ -86,8 +86,9 @@ Der Zugriff über die Seitenleiste funktioniert für Personen, die bei deinem Ho
 
 1. Ordne in den **Netzwerk**-Einstellungen der App den optionalen Port `8080/tcp` einem Host-Port zu oder richte den Zugriff über deinen bestehenden Reverse-Proxy ein.
 2. Verwende für den Browserzugriff HTTPS. Gib den unverschlüsselten HTTP-Port nicht direkt öffentlich im Internet frei. Die Browser-Kryptografie von PrivateBin benötigt einen sicheren Ursprung.
-3. Ergänze bei Bedarf Zugriffsschutz im Reverse-Proxy. PrivateBin selbst hat keine Benutzerkonten.
-4. Sende dem Empfänger den vollständigen Paste-Link. Ein optionales Passwort teilst du getrennt davon.
+3. Trage unter **Einstellungen → Apps → PrivateBin → Konfiguration** bei **Öffentliche Paste-Adresse** die Adresse ein, die andere Personen verwenden, zum Beispiel `https://privatebin.example.com/`. Falls dein Proxy einen Unterpfad nutzt, gib ihn mit an. Die App ergänzt den abschließenden Schrägstrich. Wenn du nur Ingress verwendest, lass das Feld leer; dann wird die aktuell geöffnete Adresse verwendet.
+4. Richte deinen Reverse-Proxy so ein, dass diese HTTPS-Adresse auf den App-Port `8080` zeigt. Ergänze Zugriffsschutz, wenn du den Zugriff begrenzen möchtest; PrivateBin selbst hat keine Benutzerkonten.
+5. Sende dem Empfänger den vollständigen Paste-Link. Ein optionales Passwort teilst du getrennt davon.
 
 Die Portzuordnung ist standardmäßig deaktiviert. Wenn du PrivateBin nur innerhalb von Home Assistant brauchst, lass den Port geschlossen.
 
@@ -98,6 +99,7 @@ Die Portzuordnung ist standardmäßig deaktiviert. Wenn du PrivateBin nur innerh
 | Einstellung | Standard | Wirkung |
 | --- | --- | --- |
 | Instanzname | `PrivateBin` | Name im Seitentitel und in der Kopfzeile. |
+| Öffentliche Paste-Adresse | Leer | Optionale HTTPS-Basisadresse für neu erstellte Paste- und Löschlinks. Verwende dieselbe Adresse wie im Reverse-Proxy. Vorhandene Links ändern sich nicht. |
 | Ausweichsprache | `auto` | Erkennt die Browsersprache jedes Besuchers. Die Sprachauswahl bleibt verfügbar. |
 | Standardablaufzeit | `1week` | Voreinstellung für neue Pastes. Besucher können eine andere unterstützte Zeit oder „nie“ wählen. |
 | Größenlimit | `10 MiB` | Maximale Größe eines Pastes oder Kommentars. Anhänge benötigen zusätzlichen Platz für Verschlüsselung und Kodierung. |

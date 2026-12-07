@@ -36,6 +36,7 @@ This feature cannot stop a recipient from copying, saving, photographing, or for
 | Setting | Default | Description |
 | --- | --- | --- |
 | `instance_name` | `PrivateBin` | Name in the page title and header. |
+| `public_url` | `""` | Optional HTTPS base URL used for new paste and delete links. Enter the public reverse-proxy address, including any path prefix; the app adds a trailing slash. Leave blank to use the current page address, such as Home Assistant Ingress. This changes new links only. |
 | `default_language` | `auto` | Detects each visitor's browser language. If unavailable, `auto` falls back to English. Visitors can still use the language selector. |
 | `default_expiration` | `1week` | Expiry preselected for a new paste. A visitor can choose another available expiry, including `never`. |
 | `size_limit_mib` | `10` | Maximum document or comment size. Attachments also use this limit and add encryption/encoding overhead. |
@@ -65,8 +66,9 @@ Home Assistant Ingress requires a Home Assistant login. A family member or frien
 
 1. Map the optional `8080/tcp` port in the app's **Network** settings, or route traffic through a reverse proxy.
 2. Serve it over HTTPS. Browsers require a secure origin for PrivateBin's cryptography.
-3. Add reverse-proxy access control if you want to limit who can reach the service. PrivateBin has no user accounts.
-4. Send only the full paste link to its intended recipient. Send any paste password separately.
+3. Set `public_url` in the app configuration to the exact public base URL, for example `https://privatebin.example.com/`. If the proxy serves PrivateBin below a path, include that path, such as `https://example.com/paste/`.
+4. Configure your reverse proxy to route that address to the app's port `8080`. Add access controls if you want to limit who can reach it; PrivateBin has no user accounts.
+5. Send only the full paste link to its intended recipient. Send any paste password separately.
 
 The port is disabled by default. Direct access bypasses Home Assistant authentication; anyone who can reach the mapped port can create pastes. Do not expose plain HTTP directly to the public internet.
 

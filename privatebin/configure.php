@@ -16,6 +16,37 @@ function optionString(array $options, string $key, string $default, int $maxByte
     return $value;
 }
 
+function optionPublicUrl(array $options): string
+{
+    $value = $options['public_url'] ?? '';
+    if (!is_string($value)) {
+        throw new RuntimeException("Option 'public_url' must be a string.");
+    }
+    $value = trim($value);
+    if ($value === '') {
+        return '';
+    }
+    if (strlen($value) > 512 || preg_match('/[\x00-\x20\x7f]/', $value)) {
+        throw new RuntimeException("Option 'public_url' is too long or contains whitespace/control characters.");
+    }
+
+    $parts = parse_url($value);
+    if (
+        filter_var($value, FILTER_VALIDATE_URL) === false ||
+        !is_array($parts) ||
+        strtolower($parts['scheme'] ?? '') !== 'https' ||
+        empty($parts['host']) ||
+        isset($parts['user']) ||
+        isset($parts['pass']) ||
+        isset($parts['query']) ||
+        isset($parts['fragment'])
+    ) {
+        throw new RuntimeException("Option 'public_url' must be an HTTPS base URL without credentials, query, or fragment.");
+    }
+
+    return rtrim($value, '/') . '/';
+}
+
 function optionBoolean(array $options, string $key, bool $default): bool
 {
     $value = $options[$key] ?? $default;
@@ -73,6 +104,7 @@ try {
     ];
 
     $name = optionString($options, 'instance_name', 'PrivateBin', 100);
+    $publicUrl = optionPublicUrl($options);
     $language = optionString($options, 'default_language', 'auto', 5);
     $expiration = optionString($options, 'default_expiration', '1week', 10);
     if (!in_array($language, $languages, true)) {
@@ -98,6 +130,7 @@ try {
 
 [main]
 name = %s
+basepath = %s
 discussion = %s
 password = %s
 fileupload = %s
@@ -150,6 +183,7 @@ CONFIG;
     $config = sprintf(
         $config,
         iniString($name),
+        iniString($publicUrl),
         iniBoolean($discussions),
         iniBoolean($passwords),
         iniBoolean($fileUploads),

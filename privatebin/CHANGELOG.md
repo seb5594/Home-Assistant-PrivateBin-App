@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1-3
+
+- Add an optional public HTTPS URL for paste and delete links created through Home Assistant Ingress.
+- Keep API requests and the current browser page on their existing origin while using the configured public URL only in shared links.
+
 ## 2.1.1-2
 
 - Make the legacy data migration safe on later restarts while retaining the original `/data` copy.
