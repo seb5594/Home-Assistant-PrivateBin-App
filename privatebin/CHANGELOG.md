@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1-1
+
+- Keep footer buttons at a normal compact height on narrow screens and improve the secondary button contrast in dark mode.
+- Point “Support my work” to PayPal.
+
 ## 2.1.1-0
 
 - Center and constrain the web UI content on wide desktop screens and improve the responsive spacing of paste actions.
