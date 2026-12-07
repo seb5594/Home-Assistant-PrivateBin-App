@@ -65,12 +65,12 @@ try {
         '/srv/tpl/bootstrap5.php',
         "\t\t</footer>",
         "\t\t\t<div class=\"ha-footer-personal\">\n" .
-        "\t\t\t\t<p><a href=\"https://github.com/seb5594/Home-Assistant-PrivateBin-App\" target=\"_blank\" rel=\"noopener noreferrer\">Application developed by seb5594 (Sebastian Schmidt)</a></p>\n" .
-        "\t\t\t\t<p><a href=\"https://github.com/seb5594\" target=\"_blank\" rel=\"noopener noreferrer\">Made with ♥ in Germany 🇩🇪</a></p>\n" .
         "\t\t\t\t<div class=\"ha-footer-buttons\">\n" .
-        "\t\t\t\t\t<a class=\"btn btn-outline-secondary\" href=\"https://github.com/seb5594/Home-Assistant-Hub\" target=\"_blank\" rel=\"noopener noreferrer\">My Home Assistant Hub</a>\n" .
-        "\t\t\t\t\t<a class=\"btn btn-primary\" href=\"https://PayPal.me/seb5594\" target=\"_blank\" rel=\"noopener noreferrer\">Support my work ☕🍺</a>\n" .
+        "\t\t\t\t\t<a class=\"btn btn-outline-secondary\" href=\"https://github.com/seb5594/Home-Assistant-Hub\" target=\"_blank\" rel=\"noopener noreferrer\">Take a look at my other Home Assistant Projects!</a>\n" .
+        "\t\t\t\t\t<a class=\"btn btn-primary\" href=\"https://PayPal.me/seb5594\" target=\"_blank\" rel=\"noopener noreferrer\">☕ Support my work 🍺</a>\n" .
         "\t\t\t\t</div>\n" .
+        "\t\t\t\t<p><a href=\"https://github.com/seb5594/Home-Assistant-PrivateBin-App\" target=\"_blank\" rel=\"noopener noreferrer\">Application developed by seb5594 (Sebastian Schmidt)</a></p>\n" .
+        "\t\t\t\t<p><a href=\"https://github.com/seb5594\" target=\"_blank\" rel=\"noopener noreferrer\">Made with ❤️‍🔥 in Germany 🇩🇪</a></p>\n" .
         "\t\t\t</div>\n" .
         "\t\t</footer>"
     );
