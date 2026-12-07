@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1-6
+
+- Preserve query strings in Lighttpd's front-controller rewrite so PrivateBin can read pastes through its JSON API instead of returning an empty `200` response.
+
 ## 2.1.1-5
 
 - Recalculate PrivateBin's `privatebin.js` Subresource Integrity hash after the Home Assistant patch so browsers run the app instead of leaving the startup screen stuck on “Loading…”.
