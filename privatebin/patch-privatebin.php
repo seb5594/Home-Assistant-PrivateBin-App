@@ -21,6 +21,19 @@ function replaceExactlyOnce(string $path, string $search, string $replacement): 
 
 try {
     replaceExactlyOnce(
+        '/var/www/js/privatebin.js',
+        "        const ajaxHeaders = {\n" .
+        "            'X-Requested-With': 'JSONHttpRequest',\n" .
+        "            'Content-Type': 'application/json'\n" .
+        "        };",
+        "        const ajaxHeaders = {\n" .
+        "            'Accept': 'application/json',\n" .
+        "            'X-Requested-With': 'JSONHttpRequest',\n" .
+        "            'Content-Type': 'application/json'\n" .
+        "        };"
+    );
+
+    replaceExactlyOnce(
         '/srv/tpl/bootstrap5.php',
         '<meta name="robots" content="noindex" />',
         '<meta name="robots" content="noindex" />' . PHP_EOL .

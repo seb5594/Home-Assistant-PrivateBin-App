@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1-4
+
+- Explicitly request JSON from the PrivateBin API so paste reads still work when a reverse proxy removes the custom `X-Requested-With` header.
+
 ## 2.1.1-3
 
 - Add an optional public HTTPS URL for paste and delete links created through Home Assistant Ingress.
