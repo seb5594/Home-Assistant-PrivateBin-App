@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1-3
+
+- Build the official PrivateBin 2.1.1 source archive on the Home Assistant base image and install Lighttpd and PHP-FPM directly in the app image.
+- Run both services under the Home Assistant s6 supervisor and keep their log streams available in the app log.
+- Keep the footer buttons compact on phones and preserve the required button-first footer order.
+
 ## 2.1.1-2
 
 - Move the project and support buttons above the two developer attribution lines.

@@ -87,4 +87,4 @@ A self-hosted service may avoid dependence on a public paste site and can remain
 
 ## Upstream
 
-This app packages [PrivateBin 2.1.1](https://github.com/PrivateBin/PrivateBin) with Lighttpd and PHP-FPM. It uses the official PrivateBin image for the application and PHP runtime, removes Nginx from the final image, and serves requests with Lighttpd. See [UPSTREAM-LICENSE.md](UPSTREAM-LICENSE.md) for the included license notices.
+This app builds the official [PrivateBin 2.1.1 source archive](https://github.com/PrivateBin/PrivateBin/releases/tag/2.1.1) on `ghcr.io/seb5594/home-assistant-base:3.25`. It installs and runs Lighttpd and PHP-FPM as Home Assistant s6 services. See [UPSTREAM-LICENSE.md](UPSTREAM-LICENSE.md) for the included license notices.

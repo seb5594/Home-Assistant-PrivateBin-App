@@ -87,4 +87,4 @@ Ein selbst gehosteter Dienst kann unabhängiger von öffentlichen Paste-Webseite
 
 ## Upstream-Projekt
 
-Diese App bündelt [PrivateBin 2.1.1](https://github.com/PrivateBin/PrivateBin) mit Lighttpd und PHP-FPM. Anwendung und PHP-Laufzeit stammen aus dem offiziellen PrivateBin-Image; Nginx wird aus dem finalen Image entfernt und Lighttpd bedient die Anfragen. Die enthaltenen Lizenzhinweise stehen in [UPSTREAM-LICENSE.md](UPSTREAM-LICENSE.md).
+Diese App baut das offizielle [PrivateBin-Quellarchiv 2.1.1](https://github.com/PrivateBin/PrivateBin/releases/tag/2.1.1) auf `ghcr.io/seb5594/home-assistant-base:3.25`. Lighttpd und PHP-FPM werden direkt installiert und als Home-Assistant-s6-Dienste gestartet. Die enthaltenen Lizenzhinweise stehen in [UPSTREAM-LICENSE.md](UPSTREAM-LICENSE.md).

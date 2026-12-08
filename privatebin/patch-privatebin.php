@@ -21,7 +21,13 @@ function replaceExactlyOnce(string $path, string $search, string $replacement): 
 
 try {
     replaceExactlyOnce(
-        '/var/www/js/privatebin.js',
+        '/srv/lib/Controller.php',
+        "header('X-Frame-Options: deny');",
+        "header('X-Frame-Options: SAMEORIGIN');"
+    );
+
+    replaceExactlyOnce(
+        '/srv/js/privatebin.js',
         "        const ajaxHeaders = {\n" .
         "            'X-Requested-With': 'JSONHttpRequest',\n" .
         "            'Content-Type': 'application/json'\n" .
@@ -42,7 +48,7 @@ try {
     );
 
     replaceExactlyOnce(
-        '/var/www/js/privatebin.js',
+        '/srv/js/privatebin.js',
         "            const baseUri = Helper.baseUri() + '?',\n" .
         "                url = baseUri + data.id + (TopNav.getBurnAfterReading() ? loadConfirmPrefix : '#') + CryptTool.base58encode(data.encryptionKey),\n" .
         "                deleteUrl = baseUri + 'pasteid=' + data.id + '&deletetoken=' + data.deletetoken;",
@@ -56,7 +62,7 @@ try {
     );
 
     replaceExactlyOnce(
-        '/var/www/js/privatebin.js',
+        '/srv/js/privatebin.js',
         "            history.pushState({ type: 'newpaste' }, document.title, url);",
         "            history.pushState({ type: 'newpaste' }, document.title, localUrl);"
     );

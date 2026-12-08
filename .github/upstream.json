@@ -1,8 +1,7 @@
 {
   "releaseNotes": {
     "repository": "PrivateBin/PrivateBin",
-    "versionArgument": "BUILD_FROM",
-    "versionPattern": "(?P<version>\\d+\\.\\d+\\.\\d+)-",
+    "versionArgument": "PRIVATEBIN_VERSION",
     "versioning": "upstream-rebuild"
   }
 }

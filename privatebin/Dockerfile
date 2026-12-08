@@ -1,45 +1,56 @@
-ARG BUILD_FROM=ghcr.io/privatebin/nginx-fpm-alpine:2.1.1-alpine3.24-php8.5.13@sha256:2e2674fa2f8b18a263fe5577841a6959c5954cd09b9a5476d80a422c277f5a1a
-ARG BUILD_FROM_LEGACY=ghcr.io/privatebin/nginx-fpm-alpine:2.1.1-alpine3.24-php8.5.13@sha256:2e2674fa2f8b18a263fe5577841a6959c5954cd09b9a5476d80a422c277f5a1a
-# renovate: datasource=repology depName=alpine_3_24/lighttpd
+ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
+# renovate: datasource=repology depName=alpine_3_25/lighttpd
 ARG LIGHTTPD_VERSION=1.4.85-r0
+# renovate: datasource=repology depName=alpine_3_25/php84
+ARG PHP_VERSION=8.4.28-r0
+# renovate: datasource=github-releases depName=PrivateBin/PrivateBin
+ARG PRIVATEBIN_VERSION=2.1.1
+
 FROM ${BUILD_FROM}
 
-ARG BUILD_VERSION=2.1.1-2
+ARG BUILD_VERSION=2.1.1-3
 ARG BUILD_ARCH=amd64
 ARG LIGHTTPD_VERSION
+ARG PHP_VERSION
+ARG PRIVATEBIN_VERSION
 
-# The root supervisor prepares /data and opens stderr; service workers drop privileges.
+# Install the upstream PrivateBin source and the app's own web server and PHP runtime.
 # hadolint ignore=DL3002
 USER 0:0
 COPY configure.php /opt/privatebin/configure.php
 COPY patch-privatebin.php /opt/privatebin/patch-privatebin.php
 COPY migrate-data.sh /opt/privatebin/migrate-data.sh
-COPY home-assistant.css /var/www/css/home-assistant.css
-COPY run.sh /run.sh
-# Upstream denies all framing; Home Assistant Ingress is same-origin.
-RUN apk add --no-cache lighttpd=${LIGHTTPD_VERSION} \
-    && apk del nginx \
-    && if ! grep -Fq 'www-data:' /etc/group; then addgroup -S -g 82 www-data; fi \
-    && if [ -f /etc/php/php-fpm.d/zz-docker.conf ]; then \
-        sed -i '/^\[www\]/a user = nobody' /etc/php/php-fpm.d/zz-docker.conf \
-        && sed -i '/^\[www\]/a group = www-data' /etc/php/php-fpm.d/zz-docker.conf \
-        && sed -i '/^\[www\]/a listen.owner = nobody' /etc/php/php-fpm.d/zz-docker.conf \
-        && sed -i '/^\[www\]/a listen.group = www-data' /etc/php/php-fpm.d/zz-docker.conf \
-        && sed -i '/^\[www\]/a listen.mode = 0660' /etc/php/php-fpm.d/zz-docker.conf \
-        && grep -Fq 'user = nobody' /etc/php/php-fpm.d/zz-docker.conf \
-        && grep -Fq 'group = www-data' /etc/php/php-fpm.d/zz-docker.conf \
-        && grep -Fq 'listen.owner = nobody' /etc/php/php-fpm.d/zz-docker.conf \
-        && grep -Fq 'listen.group = www-data' /etc/php/php-fpm.d/zz-docker.conf \
-        && grep -Fq 'listen.mode = 0660' /etc/php/php-fpm.d/zz-docker.conf; \
-    fi \
-    && sed -i "s/header('X-Frame-Options: deny');/header('X-Frame-Options: SAMEORIGIN');/" /srv/lib/Controller.php \
-    && grep -Fq "header('X-Frame-Options: SAMEORIGIN');" /srv/lib/Controller.php \
-    && php /opt/privatebin/patch-privatebin.php \
-    && rm -rf /etc/s6/services/nginx \
-    && chmod 755 /run.sh /opt/privatebin/configure.php /opt/privatebin/patch-privatebin.php /opt/privatebin/migrate-data.sh
+COPY run.sh /opt/privatebin/run.sh
+COPY home-assistant.css /opt/privatebin/home-assistant.css
+
+RUN apk add --no-cache \
+        lighttpd=${LIGHTTPD_VERSION} \
+        php84=${PHP_VERSION} \
+        php84-fpm=${PHP_VERSION} \
+        php84-ctype=${PHP_VERSION} \
+        php84-fileinfo=${PHP_VERSION} \
+        php84-iconv=${PHP_VERSION} \
+        php84-mbstring=${PHP_VERSION} \
+        php84-openssl=${PHP_VERSION} \
+        php84-session=${PHP_VERSION} \
+    && mkdir -p /srv /opt/privatebin \
+    && wget -qO /tmp/privatebin.tar.gz \
+        "https://codeload.github.com/PrivateBin/PrivateBin/tar.gz/refs/tags/${PRIVATEBIN_VERSION}" \
+    && tar -xzf /tmp/privatebin.tar.gz -C /srv --strip-components=1 \
+    && rm -f /tmp/privatebin.tar.gz \
+    && test -f /srv/index.php \
+    && test -f /srv/vendor/autoload.php \
+    && install -D -m 0644 /opt/privatebin/home-assistant.css /srv/css/home-assistant.css \
+    && php84 /opt/privatebin/patch-privatebin.php \
+    && chmod 0755 /opt/privatebin/configure.php /opt/privatebin/patch-privatebin.php \
+        /opt/privatebin/migrate-data.sh /opt/privatebin/run.sh
+
 COPY lighttpd.conf /etc/lighttpd/lighttpd.conf
-COPY lighttpd.run /etc/s6/services/lighttpd/run
-RUN chmod 755 /etc/s6/services/lighttpd/run
+COPY rootfs/ /
+
+RUN chmod 0644 /etc/php84/php-fpm.conf /etc/php84/php-fpm.d/www.conf \
+    && chmod 0755 /etc/s6-overlay/s6-rc.d/php-fpm/run \
+        /etc/s6-overlay/s6-rc.d/lighttpd/run
 
 LABEL io.hass.name="PrivateBin" \
     io.hass.description="Encrypted paste sharing inside Home Assistant" \
@@ -52,4 +63,3 @@ LABEL io.hass.name="PrivateBin" \
     org.opencontainers.image.vendor="PrivateBin / seb5594"
 
 EXPOSE 8080
-ENTRYPOINT ["/run.sh"]

@@ -15,4 +15,10 @@ The two buttons go first. The two linked attribution lines go after them and mus
 
 Use the **Enforce web UI footer standard** workflow to audit the UI source. Run it after implementation and fix every reported mismatch. If the project does not own a web UI or cannot safely change it, do not add a footer to an unrelated page; retain the links in the README where appropriate.
 
+## Home Assistant app container build standard
+
+When creating or fundamentally rebuilding a Home Assistant app or add-on image in a seb5594 repository, use the matching image from the [seb5594 Home Assistant base image family](https://github.com/seb5594/home-assistant-base-multi-arch) as the final runtime base. Set an explicit stable tag, such as `ghcr.io/seb5594/home-assistant-base:3.25`, and pin every Alpine runtime package in the Dockerfile.
+
+For an upstream application, download its official source release archive at a pinned release tag or commit, then assemble and supervise the required runtime services on the Home Assistant base image. Define the web server and language runtime directly with pinned packages. Do not start from a third-party application runtime image and remove a bundled daemon to replace it with another service. Document a technical exception if a project has a demonstrated requirement for a different base image.
+
 <!-- hass-workflows:web-ui-footer:end -->

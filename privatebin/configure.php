@@ -126,7 +126,7 @@ try {
     $sizeLimit = optionInteger($options, 'size_limit_mib', 10, 1, 10) * 1024 * 1024;
     $rateLimit = optionInteger($options, 'rate_limit_seconds', 10, 0, 3600);
     // The Docker build patches this upstream asset, so its original SRI hash is stale.
-    $privatebinScriptSri = fileSri('/var/www/js/privatebin.js');
+    $privatebinScriptSri = fileSri('/srv/js/privatebin.js');
     $passwords = optionBoolean($options, 'enable_passwords', true);
     $discussions = optionBoolean($options, 'enable_discussions', true);
     $fileUploads = optionBoolean($options, 'enable_file_uploads', false);

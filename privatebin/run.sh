@@ -23,8 +23,6 @@ install -d -m 0700 "$DATA_DIR"
 chown 65534:65534 "$DATA_DIR"
 chmod 0700 "$DATA_DIR"
 
-php /opt/privatebin/configure.php "$OPTIONS_FILE" "$APP_CONFIG_DIR/conf.php"
+php84 /opt/privatebin/configure.php "$OPTIONS_FILE" "$APP_CONFIG_DIR/conf.php"
 
 echo "Starting PrivateBin with persistent storage at $DATA_DIR"
-export CONFIG_PATH="$APP_CONFIG_DIR"
-exec /etc/init.d/rc.local
