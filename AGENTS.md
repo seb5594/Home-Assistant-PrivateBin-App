@@ -2,7 +2,7 @@
 
 ## Shared Home Assistant web UI footer requirement
 
-For every app, add-on, or integration in this repository that owns a web UI, follow the shared [web UI footer standard](https://github.com/seb5594/hass-workflows/blob/main/docs/WEB_UI_PRESENTATION.md).
+This is a mandatory requirement for every app, add-on, or integration in this repository that owns a web UI. Implement or align the footer in the project-owned UI; documenting the requirement alone does not satisfy it. Follow the shared [web UI footer standard](https://github.com/seb5594/hass-workflows/blob/main/docs/WEB_UI_PRESENTATION.md).
 
 Before changing a project-owned web UI, keep this exact visible footer content and order:
 

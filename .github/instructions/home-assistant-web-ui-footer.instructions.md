@@ -4,7 +4,7 @@ applyTo: "**"
 
 # Home Assistant web UI footer requirement
 
-For any app, add-on, or integration web UI maintained by this project, follow the shared [footer standard](https://github.com/seb5594/hass-workflows/blob/main/docs/WEB_UI_PRESENTATION.md). Treat the footer as a mandatory project requirement: implement or align it when working on an owned UI; do not stop after documenting the requirement.
+For any app, add-on, or integration web UI maintained by this project, follow the shared [footer standard](https://github.com/seb5594/hass-workflows/blob/main/docs/WEB_UI_PRESENTATION.md).
 
 Keep this exact content and order at the bottom of the visible page:
 

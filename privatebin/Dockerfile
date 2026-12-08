@@ -4,7 +4,7 @@ ARG LIGHTTPD_VERSION=1.4.85-r0
 # renovate: datasource=repology depName=alpine_3_25/php84
 ARG PHP_VERSION=8.4.28-r0
 # renovate: datasource=github-releases depName=PrivateBin/PrivateBin
-ARG PRIVATEBIN_VERSION=2.1.1
+ARG UPSTREAM_VERSION=2.1.1
 
 FROM ${BUILD_FROM}
 
@@ -12,7 +12,7 @@ ARG BUILD_VERSION=2.1.1-3
 ARG BUILD_ARCH=amd64
 ARG LIGHTTPD_VERSION
 ARG PHP_VERSION
-ARG PRIVATEBIN_VERSION
+ARG UPSTREAM_VERSION
 
 # Install the upstream PrivateBin source and the app's own web server and PHP runtime.
 # hadolint ignore=DL3002
@@ -35,7 +35,7 @@ RUN apk add --no-cache \
         php84-session=${PHP_VERSION} \
     && mkdir -p /srv /opt/privatebin \
     && wget -qO /tmp/privatebin.tar.gz \
-        "https://codeload.github.com/PrivateBin/PrivateBin/tar.gz/refs/tags/${PRIVATEBIN_VERSION}" \
+        "https://codeload.github.com/PrivateBin/PrivateBin/tar.gz/refs/tags/${UPSTREAM_VERSION}" \
     && tar -xzf /tmp/privatebin.tar.gz -C /srv --strip-components=1 \
     && rm -f /tmp/privatebin.tar.gz \
     && test -f /srv/index.php \
