@@ -64,10 +64,10 @@ PrivateBin bereinigt abgelaufene Pastes, wenn neue Pastes erstellt werden. Ein P
 
 Home-Assistant-Ingress verlangt eine Home-Assistant-Anmeldung. Familie oder Freunde ohne Konto können eine Ingress-Seite nicht allein mit dem Paste-Link öffnen. Wenn der Dienst auch außerhalb deines HA-Kontos erreichbar sein soll, richte bewusst einen anderen Netzwerkzugriff ein:
 
-1. Ordne den optionalen Port `8080/tcp` in den **Netzwerk**-Einstellungen der App einem Host-Port zu oder leite Anfragen über einen Reverse-Proxy.
+1. Ordne den optionalen Port `5594/tcp` in den **Netzwerk**-Einstellungen der App einem Host-Port zu oder leite Anfragen über einen Reverse-Proxy.
 2. Stelle den Zugriff über HTTPS bereit. Browser benötigen für die PrivateBin-Kryptografie einen sicheren Ursprung.
 3. Setze `public_url` in der App-Konfiguration auf die genaue öffentliche Basisadresse, zum Beispiel `https://privatebin.example.com/`. Falls der Proxy PrivateBin unter einem Unterpfad bereitstellt, gib ihn mit an, etwa `https://example.com/paste/`.
-4. Richte deinen Reverse-Proxy so ein, dass diese Adresse auf den App-Port `8080` zeigt. Ergänze Zugriffsschutz, wenn du den Zugriff begrenzen möchtest; PrivateBin selbst hat keine Benutzerkonten.
+4. Richte deinen Reverse-Proxy so ein, dass diese Adresse auf den App-Port `5594` zeigt. Ergänze Zugriffsschutz, wenn du den Zugriff begrenzen möchtest; PrivateBin selbst hat keine Benutzerkonten.
 5. Sende den vollständigen Paste-Link nur an den vorgesehenen Empfänger. Ein Passwort teilst du getrennt davon.
 
 Der Port ist standardmäßig deaktiviert. Direkter Zugriff umgeht die Home-Assistant-Anmeldung. Jeder, der den zugeordneten Port erreichen kann, kann Pastes erstellen. Den HTTP-Port nicht direkt öffentlich ins Internet stellen.

@@ -64,10 +64,10 @@ PrivateBin purges expired pastes while new pastes are created. A paste configure
 
 Home Assistant Ingress requires a Home Assistant login. A family member or friend without one cannot use your Ingress page just by receiving a paste link. To make the service reachable outside your HA account, configure a network route deliberately:
 
-1. Map the optional `8080/tcp` port in the app's **Network** settings, or route traffic through a reverse proxy.
+1. Map the optional `5594/tcp` port in the app's **Network** settings, or route traffic through a reverse proxy.
 2. Serve it over HTTPS. Browsers require a secure origin for PrivateBin's cryptography.
 3. Set `public_url` in the app configuration to the exact public base URL, for example `https://privatebin.example.com/`. If the proxy serves PrivateBin below a path, include that path, such as `https://example.com/paste/`.
-4. Configure your reverse proxy to route that address to the app's port `8080`. Add access controls if you want to limit who can reach it; PrivateBin has no user accounts.
+4. Configure your reverse proxy to route that address to the app's port `5594`. Add access controls if you want to limit who can reach it; PrivateBin has no user accounts.
 5. Send only the full paste link to its intended recipient. Send any paste password separately.
 
 The port is disabled by default. Direct access bypasses Home Assistant authentication; anyone who can reach the mapped port can create pastes. Do not expose plain HTTP directly to the public internet.

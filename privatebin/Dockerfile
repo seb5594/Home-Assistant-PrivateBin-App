@@ -62,4 +62,4 @@ LABEL io.hass.name="PrivateBin" \
     org.opencontainers.image.source="https://github.com/seb5594/Home-Assistant-PrivateBin-App" \
     org.opencontainers.image.vendor="PrivateBin / seb5594"
 
-EXPOSE 8080
+EXPOSE 5594

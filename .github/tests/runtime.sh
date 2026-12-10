@@ -63,7 +63,7 @@ done
 lighttpd_pid=$!
 trap 'kill "$lighttpd_pid" "$fpm_pid" 2>/dev/null || true; wait "$lighttpd_pid" "$fpm_pid" 2>/dev/null || true; rm -rf -- "$fixture"' EXIT
 attempt=0
-until wget -Y off -qO /dev/null http://127.0.0.1:8080/ >/dev/null 2>&1; do
+until wget -Y off -qO /dev/null http://127.0.0.1:5594/ >/dev/null 2>&1; do
     attempt=$((attempt + 1))
     if [ "$attempt" -ge 15 ]; then
         cat "$fixture/php-fpm.log"
@@ -79,5 +79,5 @@ test "$(cat /config/data/legacy-paste.json)" = 'keep this old paste'
 test "$(cat /config/data/new-paste.json)" = 'added after migration'
 test "$(cat /data/privatebin/legacy-paste.json)" = 'keep this old paste'
 # shellcheck disable=SC2016
-php84 -r '$headers = get_headers("http://127.0.0.1:8080/", false); $frame = array_values(array_filter($headers, static fn($header) => stripos($header, "X-Frame-Options:") === 0)); $csp = array_values(array_filter($headers, static fn($header) => stripos($header, "Content-Security-Policy:") === 0)); if ($frame !== ["X-Frame-Options: SAMEORIGIN"] || count($csp) !== 1 || stripos($csp[0], "frame-ancestors " . chr(39) . "self" . chr(39)) === false) { fwrite(STDERR, "Ingress frame policies do not allow same-origin embedding\n"); exit(1); }'
+php84 -r '$headers = get_headers("http://127.0.0.1:5594/", false); $frame = array_values(array_filter($headers, static fn($header) => stripos($header, "X-Frame-Options:") === 0)); $csp = array_values(array_filter($headers, static fn($header) => stripos($header, "Content-Security-Policy:") === 0)); if ($frame !== ["X-Frame-Options: SAMEORIGIN"] || count($csp) !== 1 || stripos($csp[0], "frame-ancestors " . chr(39) . "self" . chr(39)) === false) { fwrite(STDERR, "Ingress frame policies do not allow same-origin embedding\n"); exit(1); }'
 echo 'PASS: PrivateBin source runs on the Home Assistant base with Lighttpd and PHP-FPM and allows same-origin Ingress framing'

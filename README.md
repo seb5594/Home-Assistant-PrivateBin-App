@@ -107,10 +107,10 @@ Sometimes. A service you host yourself can reduce dependence on public paste web
 
 The sidebar link works for people signed in to your Home Assistant. To share with someone who has no Home Assistant account, you need to deliberately provide another access route:
 
-1. In the app's **Network** settings, map the optional `8080/tcp` port to a host port, or put the app behind your existing reverse proxy.
+1. In the app's **Network** settings, map the optional `5594/tcp` port to a host port, or put the app behind your existing reverse proxy.
 2. Use HTTPS for browser access. Do not expose the plain HTTP port directly to the public internet; PrivateBin's browser cryptography requires a secure browser context.
 3. In **Settings → Apps → PrivateBin → Configuration**, set **Public share URL** to the address people will use, for example `https://privatebin.example.com/`. Include a path prefix if your proxy uses one. The app adds the final slash automatically. Leave it blank when you use only Ingress; links then use the current address.
-4. Configure your reverse proxy to route that exact HTTPS address to the app's port `8080`. Add access controls if you want to limit who can reach it; PrivateBin itself does not have user accounts.
+4. Configure your reverse proxy to route that exact HTTPS address to the app's port `5594`. Add access controls if you want to limit who can reach it; PrivateBin itself does not have user accounts.
 5. Send the recipient the full paste link. Share its optional password separately.
 
 A port mapping is disabled by default. Keep it closed if you only need PrivateBin inside Home Assistant.

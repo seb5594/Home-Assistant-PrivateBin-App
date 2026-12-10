@@ -84,10 +84,10 @@ Manchmal. Ein selbst gehosteter Dienst macht dich unabhängiger von öffentliche
 
 Der Zugriff über die Seitenleiste funktioniert für Personen, die bei deinem Home Assistant angemeldet sind. Für jemanden ohne Home-Assistant-Konto musst du bewusst einen anderen Zugriffsweg einrichten:
 
-1. Ordne in den **Netzwerk**-Einstellungen der App den optionalen Port `8080/tcp` einem Host-Port zu oder richte den Zugriff über deinen bestehenden Reverse-Proxy ein.
+1. Ordne in den **Netzwerk**-Einstellungen der App den optionalen Port `5594/tcp` einem Host-Port zu oder richte den Zugriff über deinen bestehenden Reverse-Proxy ein.
 2. Verwende für den Browserzugriff HTTPS. Gib den unverschlüsselten HTTP-Port nicht direkt öffentlich im Internet frei. Die Browser-Kryptografie von PrivateBin benötigt einen sicheren Ursprung.
 3. Trage unter **Einstellungen → Apps → PrivateBin → Konfiguration** bei **Öffentliche Paste-Adresse** die Adresse ein, die andere Personen verwenden, zum Beispiel `https://privatebin.example.com/`. Falls dein Proxy einen Unterpfad nutzt, gib ihn mit an. Die App ergänzt den abschließenden Schrägstrich. Wenn du nur Ingress verwendest, lass das Feld leer; dann wird die aktuell geöffnete Adresse verwendet.
-4. Richte deinen Reverse-Proxy so ein, dass diese HTTPS-Adresse auf den App-Port `8080` zeigt. Ergänze Zugriffsschutz, wenn du den Zugriff begrenzen möchtest; PrivateBin selbst hat keine Benutzerkonten.
+4. Richte deinen Reverse-Proxy so ein, dass diese HTTPS-Adresse auf den App-Port `5594` zeigt. Ergänze Zugriffsschutz, wenn du den Zugriff begrenzen möchtest; PrivateBin selbst hat keine Benutzerkonten.
 5. Sende dem Empfänger den vollständigen Paste-Link. Ein optionales Passwort teilst du getrennt davon.
 
 Die Portzuordnung ist standardmäßig deaktiviert. Wenn du PrivateBin nur innerhalb von Home Assistant brauchst, lass den Port geschlossen.

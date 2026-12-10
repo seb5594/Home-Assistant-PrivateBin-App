@@ -42,6 +42,6 @@
     }
   },
   "network": {
-    "8080/tcp": "Optional direct HTTP port. It is not exposed by default; use a trusted network or an HTTPS reverse proxy."
+    "5594/tcp": "Optional direct HTTP port. It is not exposed by default; use a trusted network or an HTTPS reverse proxy."
   }
 }

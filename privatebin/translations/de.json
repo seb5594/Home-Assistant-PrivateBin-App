@@ -42,6 +42,6 @@
     }
   },
   "network": {
-    "8080/tcp": "Optionaler direkter HTTP-Port. Standardmäßig nicht freigegeben; nur in einem vertrauenswürdigen Netzwerk oder hinter einem HTTPS-Reverse-Proxy verwenden."
+    "5594/tcp": "Optionaler direkter HTTP-Port. Standardmäßig nicht freigegeben; nur in einem vertrauenswürdigen Netzwerk oder hinter einem HTTPS-Reverse-Proxy verwenden."
   }
 }

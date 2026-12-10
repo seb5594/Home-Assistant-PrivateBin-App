@@ -1,5 +1,0 @@
-#!/bin/sh
-set -eu
-
-/opt/privatebin/run.sh
-exec /usr/sbin/php-fpm84 --nodaemonize --fpm-config /etc/php84/php-fpm.conf

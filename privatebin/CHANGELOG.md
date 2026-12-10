@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1-4
+
+- Change the internal Lighttpd and Home Assistant app port from `8080/tcp` to `5594/tcp`.
+- Update Ingress, reverse-proxy documentation, translations, and the runtime smoke test for port `5594`.
+
 ## 2.1.1-3
 
 - Build the official PrivateBin 2.1.1 source archive on the Home Assistant base image and install Lighttpd and PHP-FPM directly in the app image.
