@@ -1,0 +1,121 @@
+/* Home Assistant app presentation overrides for the upstream PrivateBin UI. */
+
+body {
+    overflow-x: hidden;
+}
+
+.navbar > .container-fluid {
+    width: min(calc(100% - 1.5rem), 1200px);
+    margin-inline: auto;
+}
+
+main {
+    width: 100%;
+}
+
+main > section.container-fluid {
+    width: min(calc(100% - 1.5rem), 1200px);
+    margin-inline: auto;
+    padding-inline: clamp(.5rem, 1.5vw, 1.25rem);
+}
+
+#pastesuccess > .nav {
+    justify-content: flex-start !important;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+#pastelink,
+#pastelink a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+footer.container-fluid {
+    box-sizing: border-box;
+    width: min(calc(100% - 1.5rem), 1200px);
+    max-width: 1200px;
+    margin: auto auto 0;
+    padding: 1.5rem .75rem 1rem;
+    text-align: center;
+}
+
+footer.container-fluid > .row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .35rem;
+    margin: 0;
+}
+
+footer.container-fluid > .row > * {
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding-inline: 0;
+}
+
+footer.container-fluid #aboutbox {
+    width: min(100%, 55rem);
+    flex: 0 1 auto;
+}
+
+.ha-footer-personal {
+    margin-top: 1.25rem;
+    text-align: center;
+}
+
+.ha-footer-personal p {
+    margin: .35rem 0;
+}
+
+.ha-footer-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .75rem;
+    margin: 0 auto 1rem;
+}
+
+.ha-footer-buttons .btn {
+    display: inline-flex;
+    flex: 0 1 22rem;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 0;
+    padding: .6rem 1rem;
+    line-height: 1.35;
+    white-space: normal;
+}
+
+.ha-footer-buttons .btn-outline-secondary {
+    color: var(--bs-body-color);
+    border-color: var(--bs-secondary-color);
+    background-color: var(--bs-tertiary-bg);
+}
+
+.ha-footer-personal p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 575.98px) {
+    .navbar > .container-fluid,
+    main > section.container-fluid,
+    footer.container-fluid {
+        width: calc(100% - 1rem);
+    }
+
+    .ha-footer-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .ha-footer-buttons .btn {
+        flex: 0 0 auto;
+        width: min(100%, 22rem);
+    }
+}
