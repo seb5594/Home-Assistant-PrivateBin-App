@@ -2,7 +2,7 @@
 
 ## 2.1.1-4
 
-- Change the internal Lighttpd and Home Assistant app port from `8080/tcp` to `5594/tcp`.
+- Change the internal Lighttpd and Home Assistant app port to `5594/tcp`.
 - Update Ingress, reverse-proxy documentation, translations, and the runtime smoke test for port `5594`.
 
 ## 2.1.1-3
