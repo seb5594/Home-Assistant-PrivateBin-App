@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1-5
+
+- Rebuild on the stable Home Assistant base image `3.25-2026.12.0`; keep the upstream application version unchanged.
+- Match the Alpine 3.25 repository PHP 8.4.29 patch packages required for the image build.
+
 ## 2.1.1-4
 
 - Change the internal Lighttpd and Home Assistant app port to `5594/tcp`.

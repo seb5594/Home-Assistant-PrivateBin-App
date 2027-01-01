@@ -149,7 +149,7 @@ Keep regular backups if you use long-lived pastes. Expired pastes are cleaned up
 - [PrivateBin upstream project](https://github.com/PrivateBin/PrivateBin)
 - [Home Assistant app configuration](https://developers.home-assistant.io/docs/apps/reference/configuration/)
 
-This app downloads the official [PrivateBin 2.1.1 source archive](https://github.com/PrivateBin/PrivateBin/releases/tag/2.1.1) and builds it on `ghcr.io/seb5594/home-assistant-base:3.25`. The app image installs Lighttpd and PHP-FPM directly, then runs them as Home Assistant s6 services. The included upstream license terms are in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
+This app downloads the official [PrivateBin 2.1.1 source archive](https://github.com/PrivateBin/PrivateBin/releases/tag/2.1.1) and builds it on `ghcr.io/seb5594/home-assistant-base:3.25-2026.12.0`. The app image installs Lighttpd and PHP-FPM directly, then runs them as Home Assistant s6 services. The included upstream license terms are in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
 
 The original code and documentation in this repository are published under the MIT License. Bundled PrivateBin code, libraries, icons, and logos retain their own licenses; see [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
 

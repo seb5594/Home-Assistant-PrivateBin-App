@@ -126,7 +126,7 @@ Lege regelmäßig Backups an, wenn du Pastes mit langer Laufzeit nutzt. Abgelauf
 - [PrivateBin-Upstream-Projekt](https://github.com/PrivateBin/PrivateBin)
 - [Home-Assistant-Dokumentation zur App-Konfiguration](https://developers.home-assistant.io/docs/apps/reference/configuration/)
 
-Diese App lädt das offizielle [PrivateBin-Quellarchiv 2.1.1](https://github.com/PrivateBin/PrivateBin/releases/tag/2.1.1) und baut es auf `ghcr.io/seb5594/home-assistant-base:3.25`. Lighttpd und PHP-FPM werden direkt im App-Image installiert und als Home-Assistant-s6-Dienste gestartet. Die vollständigen Lizenzhinweise des Upstreams findest du in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
+Diese App lädt das offizielle [PrivateBin-Quellarchiv 2.1.1](https://github.com/PrivateBin/PrivateBin/releases/tag/2.1.1) und baut es auf `ghcr.io/seb5594/home-assistant-base:3.25-2026.12.0`. Lighttpd und PHP-FPM werden direkt im App-Image installiert und als Home-Assistant-s6-Dienste gestartet. Die vollständigen Lizenzhinweise des Upstreams findest du in [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
 
 Der ursprüngliche Code und die Dokumentation dieses Repositorys stehen unter der MIT-Lizenz. Gebündelter PrivateBin-Code, Bibliotheken, Symbole und Logos behalten ihre jeweiligen Lizenzen; siehe [UPSTREAM-LICENSE.md](privatebin/UPSTREAM-LICENSE.md).
 
