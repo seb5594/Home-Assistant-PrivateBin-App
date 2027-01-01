@@ -1,14 +1,14 @@
-ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
+ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25-2026.12.0
 # renovate: datasource=repology depName=alpine_3_25/lighttpd
 ARG LIGHTTPD_VERSION=1.4.85-r0
 # renovate: datasource=repology depName=alpine_3_25/php84
-ARG PHP_VERSION=8.4.28-r0
+ARG PHP_VERSION=8.4.29-r0
 # renovate: datasource=github-releases depName=PrivateBin/PrivateBin
 ARG UPSTREAM_VERSION=2.1.1
 
 FROM ${BUILD_FROM}
 
-ARG BUILD_VERSION=2.1.1-4
+ARG BUILD_VERSION=2.1.1-5
 ARG BUILD_ARCH=amd64
 ARG LIGHTTPD_VERSION
 ARG PHP_VERSION
